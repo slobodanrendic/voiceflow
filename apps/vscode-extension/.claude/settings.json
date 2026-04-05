@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc:*)",
+      "Bash(pnpm add:*)",
+      "Bash(magick --version)",
+      "Bash(npx --yes sharp-cli --version)",
+      "Bash(npx --yes sharp-cli -i media/icon.svg -o media/icon.png --width 128 --height 128)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\Slobo\\Projects\\voiceflow\\apps\\vscode-extension\\src"
+    ]
+  }
+}

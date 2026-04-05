@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoiceFlow — Kostenlose Spracheingabe f&uuml;r den Browser</title>
+  <meta name="description" content="Kostenlose Spracheingabe f&uuml;r jedes Textfeld im Browser. Keine Anmeldung, kein Abo, keine Daten. Einfach sprechen.">
+  <meta name="keywords" content="Spracheingabe, voice typing, speech to text, Chrome Extension, Diktat, kostenlos, free, VoiceFlow">
+  <meta name="author" content="Slobodan Rendic">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="VoiceFlow — Kostenlose Spracheingabe">
+  <meta property="og:description" content="Kostenlose Spracheingabe f&uuml;r jedes Textfeld im Browser. Keine Anmeldung, kein Abo, keine Daten.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://voiceflow.example.com">
+  <meta property="og:image" content="https://voiceflow.example.com/og-image.png">
+  <meta property="og:locale" content="de_AT">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VoiceFlow — Kostenlose Spracheingabe">
+  <meta name="twitter:description" content="Kostenlose Spracheingabe f&uuml;r jedes Textfeld im Browser.">
+
+  <link rel="canonical" href="https://voiceflow.example.com">
+
+  <style>
+    /* ══════════════════════════════════════════════════════════════════════
+       RESET & BASE
+       ══════════════════════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple: #8b5cf6;
+      --purple-deep: #7c3aed;
+      --blue: #3b82f6;
+      --bg: #0f0f1a;
+      --bg-card: #16162a;
+      --bg-elevated: #1e1e35;
+      --text: #e0e0f0;
+      --text-muted: #a0a0c0;
+      --text-dim: #707090;
+      --border: rgba(139, 92, 246, 0.12);
+      --glow: rgba(139, 92, 246, 0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Utility ──────────────────────────────────────────────────────── */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 1.5rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    /* ── Scroll reveal ────────────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       NAV
+       ══════════════════════════════════════════════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(15, 15, 26, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1140px; margin: 0 auto; padding: 0 1.5rem; height: 60px;
+    }
+
+    .nav-brand {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-weight: 700; font-size: 1.15rem; color: #fff;
+      text-decoration: none;
+    }
+    .nav-brand svg { color: var(--purple); flex-shrink: 0; }
+
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted); text-decoration: none; font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    .nav-right { display: flex; align-items: center; gap: 0.75rem; }
+
+    .lang-btn {
+      background: transparent; border: 1px solid var(--border);
+      color: var(--text-muted); padding: 0.3rem 0.7rem; border-radius: 5px;
+      font-size: 0.8rem; cursor: pointer; transition: all 0.2s;
+    }
+    .lang-btn:hover { border-color: var(--purple); color: #fff; }
+    .lang-btn.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--purple); color: #fff; padding: 0.45rem 1rem;
+      border-radius: 8px; font-size: 0.85rem; font-weight: 600;
+      text-decoration: none; transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 20px var(--glow); }
+
+    .hamburger {
+      display: none; background: none; border: none; color: var(--text);
+      cursor: pointer; padding: 0.25rem;
+    }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       HERO
+       ══════════════════════════════════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding-top: 60px; position: relative; overflow: hidden;
+    }
+
+    /* Gradient orbs */
+    .hero::before, .hero::after {
+      content: ""; position: absolute; border-radius: 50%;
+      filter: blur(100px); pointer-events: none; z-index: 0;
+    }
+    .hero::before {
+      width: 600px; height: 600px; top: -120px; left: -180px;
+      background: radial-gradient(circle, rgba(124,58,237,0.18), transparent 70%);
+    }
+    .hero::after {
+      width: 500px; height: 500px; bottom: -100px; right: -150px;
+      background: radial-gradient(circle, rgba(59,130,246,0.14), transparent 70%);
+    }
+
+    .hero-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+      align-items: center; position: relative; z-index: 1;
+      padding: 4rem 0;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.2);
+      padding: 0.35rem 0.9rem; border-radius: 20px; font-size: 0.8rem;
+      color: var(--purple); margin-bottom: 1.25rem; font-weight: 500;
+    }
+    .hero-badge .dot {
+      width: 6px; height: 6px; border-radius: 50%; background: #22c55e;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.4); }
+      50% { box-shadow: 0 0 0 4px rgba(34,197,94,0); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800; line-height: 1.1; margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 .gradient {
+      background: linear-gradient(135deg, var(--purple-deep), var(--blue));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem; color: var(--text-muted);
+      max-width: 480px; margin-bottom: 2rem; line-height: 1.7;
+    }
+
+    .hero-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: linear-gradient(135deg, var(--purple-deep), var(--blue));
+      color: #fff; padding: 0.85rem 1.8rem; border-radius: 12px;
+      font-size: 1rem; font-weight: 700; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s; border: none; cursor: pointer;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(124,58,237,0.35);
+    }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: transparent; color: var(--text-muted);
+      padding: 0.85rem 1.5rem; border-radius: 12px;
+      font-size: 0.95rem; text-decoration: none;
+      border: 1px solid var(--border); transition: all 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--purple); color: #fff; }
+
+    .hero-note {
+      margin-top: 1rem; font-size: 0.8rem; color: var(--text-dim);
+    }
+
+    /* ── Hero animation (typing demo) ────────────────────────────────── */
+    .hero-visual {
+      position: relative;
+      display: flex; justify-content: center; align-items: center;
+    }
+
+    .demo-window {
+      width: 100%; max-width: 440px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(139,92,246,0.08);
+    }
+
+    .demo-titlebar {
+      display: flex; align-items: center; gap: 6px;
+      padding: 12px 16px; background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+    }
+    .demo-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .demo-dot:nth-child(1) { background: #ef4444; }
+    .demo-dot:nth-child(2) { background: #f59e0b; }
+    .demo-dot:nth-child(3) { background: #22c55e; }
+    .demo-titlebar span {
+      margin-left: auto; font-size: 0.75rem; color: var(--text-dim);
+    }
+
+    .demo-to { padding: 10px 16px; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 0.85rem; color: var(--text-dim); }
+    .demo-to strong { color: var(--text-muted); }
+
+    .demo-body {
+      padding: 16px; min-height: 140px;
+      font-size: 0.95rem; color: var(--text);
+      position: relative;
+    }
+
+    .typed-text { display: inline; }
+    .typed-cursor {
+      display: inline-block; width: 2px; height: 1.1em;
+      background: var(--purple); margin-left: 2px;
+      animation: cursor-blink 0.8s step-end infinite;
+      vertical-align: text-bottom;
+    }
+    @keyframes cursor-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    .demo-mic {
+      position: absolute; bottom: 12px; right: 12px;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--purple); display: flex;
+      align-items: center; justify-content: center;
+      animation: mic-pulse 2s ease-in-out infinite;
+    }
+    @keyframes mic-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(139,92,246,0.4); }
+      50% { box-shadow: 0 0 0 10px rgba(139,92,246,0); }
+    }
+    .demo-mic svg { color: #fff; }
+
+    .demo-interim {
+      color: var(--purple); opacity: 0.6; font-style: italic;
+    }
+
+    /* ── Sound wave overlay ───────────────────────────────────────────── */
+    .wave-indicator {
+      position: absolute; top: 14px; right: 16px;
+      display: flex; align-items: center; gap: 3px;
+    }
+    .wave-bar {
+      width: 3px; border-radius: 2px; background: var(--purple);
+      animation: wave-anim 0.8s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(1) { height: 8px; animation-delay: 0s; }
+    .wave-bar:nth-child(2) { height: 14px; animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { height: 10px; animation-delay: 0.3s; }
+    .wave-bar:nth-child(4) { height: 16px; animation-delay: 0.1s; }
+    .wave-bar:nth-child(5) { height: 8px; animation-delay: 0.25s; }
+    @keyframes wave-anim {
+      0%, 100% { transform: scaleY(0.5); opacity: 0.5; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       SECTIONS (shared)
+       ══════════════════════════════════════════════════════════════════════ */
+    section { padding: 6rem 0; }
+
+    .section-label {
+      display: inline-block; font-size: 0.75rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--purple); margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800; margin-bottom: 0.75rem; letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      font-size: 1.05rem; color: var(--text-muted);
+      max-width: 600px; margin-bottom: 3rem;
+    }
+
+    .section-center { text-align: center; }
+    .section-center .section-sub { margin-left: auto; margin-right: auto; }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       DEMO VIDEO
+       ══════════════════════════════════════════════════════════════════════ */
+    .video-section { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .video-wrapper {
+      max-width: 800px; margin: 0 auto;
+      aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; cursor: pointer;
+    }
+    .video-wrapper:hover .play-btn { transform: scale(1.1); }
+
+    .play-btn {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple-deep), var(--blue));
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.2s;
+      box-shadow: 0 8px 30px rgba(124,58,237,0.3);
+    }
+    .play-btn svg { color: #fff; margin-left: 4px; }
+
+    .video-placeholder-text {
+      position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+      font-size: 0.8rem; color: var(--text-dim);
+      background: rgba(0,0,0,0.5); padding: 0.3rem 1rem; border-radius: 6px;
+    }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       FEATURES
+       ══════════════════════════════════════════════════════════════════════ */
+    .features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.75rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .feature-card:hover {
+      border-color: rgba(139, 92, 246, 0.3);
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1rem;
+      background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(59,130,246,0.1));
+    }
+
+    .feature-card h3 {
+      font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; color: #fff;
+    }
+    .feature-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       WORKS EVERYWHERE
+       ══════════════════════════════════════════════════════════════════════ */
+    .logos-section { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .logos-grid {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 2rem 3rem;
+    }
+
+    .logo-item {
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      opacity: 0.6; transition: opacity 0.3s;
+    }
+    .logo-item:hover { opacity: 1; }
+
+    .logo-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; font-weight: 700;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+    }
+    .logo-item span { font-size: 0.75rem; color: var(--text-dim); font-weight: 500; }
+
+    /* Service-specific colors */
+    .logo-gmail .logo-icon { color: #ea4335; }
+    .logo-outlook .logo-icon { color: #0078d4; }
+    .logo-gdocs .logo-icon { color: #4285f4; }
+    .logo-chatgpt .logo-icon { color: #10a37f; }
+    .logo-claude .logo-icon { color: #d97706; }
+    .logo-slack .logo-icon { color: #e01e5a; }
+    .logo-whatsapp .logo-icon { color: #25d366; }
+    .logo-notion .logo-icon { color: #fff; }
+    .logo-linkedin .logo-icon { color: #0a66c2; }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       COMPARISON TABLE
+       ══════════════════════════════════════════════════════════════════════ */
+    .compare-table-wrap {
+      max-width: 780px; margin: 0 auto;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+    }
+
+    .compare-table { width: 100%; border-collapse: collapse; }
+
+    .compare-table thead th {
+      padding: 1rem 1.25rem; text-align: left;
+      font-size: 0.9rem; font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+    .compare-table thead th:first-child { color: var(--text-muted); }
+    .compare-table thead th:nth-child(2) {
+      color: var(--purple); background: rgba(139,92,246,0.06);
+    }
+    .compare-table thead th:nth-child(3) { color: var(--text-dim); }
+
+    .compare-table td {
+      padding: 0.85rem 1.25rem; font-size: 0.9rem;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .compare-table td:first-child { color: var(--text-muted); font-weight: 500; }
+    .compare-table td:nth-child(2) {
+      color: #fff; font-weight: 600;
+      background: rgba(139,92,246,0.04);
+    }
+    .compare-table td:nth-child(3) { color: var(--text-dim); }
+
+    .compare-table tbody tr:last-child td { border-bottom: none; }
+
+    .check { color: #22c55e; }
+    .cross { color: #ef4444; }
+    .partial { color: #f59e0b; }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       TESTIMONIALS
+       ══════════════════════════════════════════════════════════════════════ */
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.75rem;
+    }
+
+    .testimonial-stars { color: #f59e0b; font-size: 0.9rem; margin-bottom: 0.75rem; letter-spacing: 2px; }
+
+    .testimonial-card blockquote {
+      font-size: 0.95rem; color: var(--text-muted); line-height: 1.7;
+      margin-bottom: 1.25rem; font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+
+    .testimonial-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple-deep), var(--blue));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.9rem; color: #fff;
+    }
+
+    .testimonial-name { font-size: 0.85rem; font-weight: 600; color: #fff; }
+    .testimonial-role { font-size: 0.75rem; color: var(--text-dim); }
+
+    .testimonial-note {
+      text-align: center; margin-top: 2rem;
+      font-size: 0.8rem; color: var(--text-dim); font-style: italic;
+    }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       FAQ
+       ══════════════════════════════════════════════════════════════════════ */
+    .faq-list {
+      max-width: 720px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+
+    .faq-item {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 1.25rem; background: none; border: none;
+      color: #fff; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; text-align: left; font-family: inherit;
+      transition: color 0.2s;
+    }
+    .faq-question:hover { color: var(--purple); }
+
+    .faq-chevron {
+      flex-shrink: 0; transition: transform 0.3s; color: var(--text-dim);
+    }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+    .faq-answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; }
+
+    .faq-answer-inner {
+      padding: 0 1.25rem 1.25rem;
+      font-size: 0.9rem; color: var(--text-muted); line-height: 1.7;
+    }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       CTA BAND
+       ══════════════════════════════════════════════════════════════════════ */
+    .cta-band {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(59,130,246,0.08));
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .cta-band .section-title { margin-bottom: 1rem; }
+    .cta-band .section-sub { margin-bottom: 2rem; margin-left: auto; margin-right: auto; }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       FOOTER
+       ══════════════════════════════════════════════════════════════════════ */
+    footer {
+      padding: 3rem 0 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+
+    .footer-brand {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-weight: 700; color: #fff;
+    }
+    .footer-brand svg { color: var(--purple); }
+
+    .footer-links { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
+    .footer-links a { color: var(--text-dim); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--purple); }
+
+    .footer-copy {
+      width: 100%; text-align: center;
+      margin-top: 1.5rem; padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      font-size: 0.8rem; color: var(--text-dim);
+    }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       LANGUAGE TOGGLE
+       ══════════════════════════════════════════════════════════════════════ */
+    [data-lang-content] { display: none; }
+    [data-lang-content].active { display: revert; }
+    /* For inline elements that need to stay inline */
+    span[data-lang-content].active { display: inline; }
+    div[data-lang-content].active { display: block; }
+    p[data-lang-content].active { display: block; }
+    h1[data-lang-content].active, h2[data-lang-content].active,
+    h3[data-lang-content].active { display: block; }
+    td[data-lang-content].active, th[data-lang-content].active { display: table-cell; }
+    tr[data-lang-content].active { display: table-row; }
+    li[data-lang-content].active { display: list-item; }
+    blockquote[data-lang-content].active { display: block; }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       MOBILE MENU
+       ══════════════════════════════════════════════════════════════════════ */
+    .mobile-menu {
+      display: none; position: fixed; top: 60px; left: 0; right: 0;
+      background: var(--bg-card); border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem; z-index: 199;
+      flex-direction: column; gap: 0.75rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: var(--text-muted); text-decoration: none; font-size: 1rem;
+      padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       RESPONSIVE
+       ══════════════════════════════════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-sub { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { margin-top: 2rem; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+    }
+
+    @media (max-width: 640px) {
+      section { padding: 4rem 0; }
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .hamburger { display: block; }
+      .features-grid { grid-template-columns: 1fr; }
+      .compare-table th, .compare-table td { padding: 0.7rem 0.75rem; font-size: 0.8rem; }
+      .logos-grid { gap: 1.5rem 2rem; }
+      .logo-icon { width: 44px; height: 44px; border-radius: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAV ══════════════════════════════════════════════════════════ -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="22"/>
+        </svg>
+        VoiceFlow
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#features" data-lang-content="de" class="active">Features</a><a href="#features" data-lang-content="en">Features</a></li>
+        <li><a href="#compare" data-lang-content="de" class="active">Vergleich</a><a href="#compare" data-lang-content="en">Compare</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="lang-btn active" data-set-lang="de">DE</button>
+        <button class="lang-btn" data-set-lang="en">EN</button>
+        <a href="https://chrome.google.com/webstore/detail/voiceflow/[EXTENSION-ID]" class="nav-cta" target="_blank">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span data-lang-content="de" class="active">Installieren</span>
+          <span data-lang-content="en">Install</span>
+        </a>
+      </div>
+
+      <button class="hamburger" aria-label="Menu" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu">
+    <a href="#features" onclick="this.parentElement.classList.remove('open')">Features</a>
+    <a href="#compare" onclick="this.parentElement.classList.remove('open')">
+      <span data-lang-content="de" class="active">Vergleich</span><span data-lang-content="en">Compare</span>
+    </a>
+    <a href="#faq" onclick="this.parentElement.classList.remove('open')">FAQ</a>
+    <a href="https://chrome.google.com/webstore/detail/voiceflow/[EXTENSION-ID]" target="_blank">
+      <span data-lang-content="de" class="active">Installieren</span><span data-lang-content="en">Install</span>
+    </a>
+  </div>
+
+  <!-- ═══ HERO ═════════════════════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <div class="hero-badge">
+            <span class="dot"></span>
+            <span data-lang-content="de" class="active">100 % kostenlos &amp; privat</span>
+            <span data-lang-content="en">100% free &amp; private</span>
+          </div>
+
+          <h1 data-lang-content="de" class="active">
+            Sprich.<br><span class="gradient">Fertig.</span>
+          </h1>
+          <h1 data-lang-content="en">
+            Speak.<br><span class="gradient">Done.</span>
+          </h1>
+
+          <p class="hero-sub" data-lang-content="de">
+            Kostenlose Spracheingabe f&uuml;r jedes Textfeld im Browser.
+            Keine Anmeldung, kein Abo, keine Daten.
+          </p>
+          <p class="hero-sub" data-lang-content="en">
+            Free voice typing for any text field in the browser.
+            No sign-up, no subscription, no data collection.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://chrome.google.com/webstore/detail/voiceflow/[EXTENSION-ID]" class="btn-primary" target="_blank">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                   fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span data-lang-content="de" class="active">Kostenlos installieren</span>
+              <span data-lang-content="en">Install for free</span>
+            </a>
+            <a href="#demo" class="btn-secondary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                   fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              <span data-lang-content="de" class="active">Demo ansehen</span>
+              <span data-lang-content="en">Watch demo</span>
+            </a>
+          </div>
+
+          <p class="hero-note" data-lang-content="de">
+            Chrome &amp; Chromium-basierte Browser &middot; Web Speech API
+          </p>
+          <p class="hero-note" data-lang-content="en">
+            Chrome &amp; Chromium-based browsers &middot; Web Speech API
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="demo-window">
+            <div class="demo-titlebar">
+              <div class="demo-dot"></div><div class="demo-dot"></div><div class="demo-dot"></div>
+              <span>mail.google.com</span>
+            </div>
+            <div class="demo-to"><strong>An:</strong> team@beispiel.de</div>
+            <div class="demo-body">
+              <div class="wave-indicator">
+                <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                <div class="wave-bar"></div><div class="wave-bar"></div>
+              </div>
+              <span class="typed-text" id="typedText"></span><span class="typed-cursor"></span>
+              <div class="demo-mic">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" y1="19" x2="12" y2="22"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ DEMO VIDEO ═══════════════════════════════════════════════════ -->
+  <section class="video-section section-center" id="demo">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Demo</span>
+        <h2 class="section-title" data-lang-content="de" class="active">So einfach funktioniert VoiceFlow</h2>
+        <h2 class="section-title" data-lang-content="en">See how VoiceFlow works</h2>
+        <p class="section-sub" data-lang-content="de">
+          Klicke auf Play und sieh dir an, wie VoiceFlow Sprache in Echtzeit in Text umwandelt.
+        </p>
+        <p class="section-sub" data-lang-content="en">
+          Click play and see how VoiceFlow converts speech to text in real time.
+        </p>
+      </div>
+      <div class="video-wrapper reveal" onclick="/* Replace with YouTube embed */">
+        <div class="play-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
+               fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+        <span class="video-placeholder-text" data-lang-content="de" class="active">[YouTube/Loom Video hier einbetten]</span>
+        <span class="video-placeholder-text" data-lang-content="en">[Embed YouTube/Loom video here]</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FEATURES ═════════════════════════════════════════════════════ -->
+  <section id="features">
+    <div class="container">
+      <div class="section-center reveal">
+        <span class="section-label">Features</span>
+        <h2 class="section-title" data-lang-content="de" class="active">Alles was du brauchst. Nichts was du nicht brauchst.</h2>
+        <h2 class="section-title" data-lang-content="en">Everything you need. Nothing you don't.</h2>
+        <p class="section-sub" data-lang-content="de">
+          VoiceFlow fokussiert sich auf das Wesentliche: zuverl&auml;ssige Spracheingabe ohne Kosten und ohne Datenkraken.
+        </p>
+        <p class="section-sub" data-lang-content="en">
+          VoiceFlow focuses on what matters: reliable voice input with no cost and no data collection.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                 fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>
+            </svg>
+          </div>
+          <h3 data-lang-content="de" class="active">Echtzeit-Transkription</h3>
+          <h3 data-lang-content="en">Real-time Transcription</h3>
+          <p data-lang-content="de" class="active">Sprich nat&uuml;rlich &mdash; dein Text erscheint sofort im Textfeld. Kein Warten, kein Nachbearbeiten.</p>
+          <p data-lang-content="en">Speak naturally &mdash; your text appears instantly. No waiting, no post-editing.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                 fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <h3 data-lang-content="de" class="active">100 % Privat</h3>
+          <h3 data-lang-content="en">100% Private</h3>
+          <p data-lang-content="de" class="active">Keine Daten auf unseren Servern. Kein Tracking, keine Analytics, keine Cookies. Dein Mikrofon, dein Text.</p>
+          <p data-lang-content="en">No data on our servers. No tracking, no analytics, no cookies. Your mic, your text.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                 fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+          <h3 data-lang-content="de" class="active">Alt+Y &mdash; Ein Shortcut f&uuml;r alles</h3>
+          <h3 data-lang-content="en">Alt+Y &mdash; One shortcut for everything</h3>
+          <p data-lang-content="de" class="active">Dr&uuml;cke Alt+Y in jedem Textfeld. VoiceFlow startet sofort. Nochmal dr&uuml;cken zum Stoppen.</p>
+          <p data-lang-content="en">Press Alt+Y in any text field. VoiceFlow starts instantly. Press again to stop.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                 fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <h3 data-lang-content="de" class="active">6 Sprachen</h3>
+          <h3 data-lang-content="en">6 Languages</h3>
+          <p data-lang-content="de" class="active">Deutsch, English (US/UK), Fran&ccedil;ais, Espa&ntilde;ol, Italiano. Sofort umschaltbar.</p>
+          <p data-lang-content="en">German, English (US/UK), French, Spanish, Italian. Switch instantly.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                 fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/>
+            </svg>
+          </div>
+          <h3 data-lang-content="de" class="active">F&uuml;llw&ouml;rter automatisch entfernt</h3>
+          <h3 data-lang-content="en">Filler words auto-removed</h3>
+          <p data-lang-content="de" class="active">&bdquo;&Auml;hm&ldquo;, &bdquo;also&ldquo;, &bdquo;sozusagen&ldquo; &mdash; VoiceFlow filtert F&uuml;llw&ouml;rter automatisch heraus.</p>
+          <p data-lang-content="en">"Um", "like", "you know" &mdash; VoiceFlow filters filler words automatically.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                 fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="M6 8h.001"/><path d="M10 8h.001"/><path d="M14 8h.001"/>
+              <path d="M18 8h.001"/><path d="M8 12h.001"/><path d="M12 12h.001"/>
+              <path d="M16 12h.001"/><path d="M7 16h10"/>
+            </svg>
+          </div>
+          <h3 data-lang-content="de" class="active">Sprachbefehle</h3>
+          <h3 data-lang-content="en">Voice Commands</h3>
+          <p data-lang-content="de" class="active">Sage &bdquo;Punkt&ldquo;, &bdquo;Komma&ldquo;, &bdquo;Neuer Absatz&ldquo; oder &bdquo;Fragezeichen&ldquo; &mdash; VoiceFlow setzt die Zeichen.</p>
+          <p data-lang-content="en">Say "period", "comma", "new paragraph" or "question mark" &mdash; VoiceFlow inserts them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ WORKS EVERYWHERE ═════════════════════════════════════════════ -->
+  <section class="logos-section" id="compat">
+    <div class="container section-center">
+      <div class="reveal">
+        <span class="section-label" data-lang-content="de" class="active">Kompatibilit&auml;t</span>
+        <span class="section-label" data-lang-content="en">Compatibility</span>
+        <h2 class="section-title" data-lang-content="de" class="active">Funktioniert &uuml;berall</h2>
+        <h2 class="section-title" data-lang-content="en">Works everywhere</h2>
+        <p class="section-sub" data-lang-content="de">
+          Jedes Textfeld im Browser. Jede Website. Ein Shortcut.
+        </p>
+        <p class="section-sub" data-lang-content="en">
+          Any text field in the browser. Any website. One shortcut.
+        </p>
+      </div>
+
+      <div class="logos-grid reveal">
+        <div class="logo-item logo-gmail">
+          <div class="logo-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </div>
+          <span>Gmail</span>
+        </div>
+        <div class="logo-item logo-outlook">
+          <div class="logo-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </div>
+          <span>Outlook</span>
+        </div>
+        <div class="logo-item logo-gdocs">
+          <div class="logo-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <span>Google Docs</span>
+        </div>
+        <div class="logo-item logo-chatgpt">
+          <div class="logo-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span>ChatGPT</span>
+        </div>
+        <div class="logo-item logo-claude">
+          <div class="logo-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span>Claude</span>
+        </div>
+        <div class="logo-item logo-slack">
+          <div class="logo-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M14 19v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5S16.33 19 15.5 19H14z"/><path d="M10 9.5C10 10.33 9.33 11 8.5 11h-5C2.67 11 2 10.33 2 9.5S2.67 8 3.5 8h5c.83 0 1.5.67 1.5 1.5z"/><path d="M10 5V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5H10z"/></svg>
+          </div>
+          <span>Slack</span>
+        </div>
+        <div class="logo-item logo-whatsapp">
+          <div class="logo-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <span>WhatsApp</span>
+        </div>
+        <div class="logo-item logo-notion">
+          <div class="logo-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M8 2v4"/><path d="M16 2v4"/><line x1="8" y1="10" x2="8" y2="18"/></svg>
+          </div>
+          <span>Notion</span>
+        </div>
+        <div class="logo-item logo-linkedin">
+          <div class="logo-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <span>LinkedIn</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ COMPARISON ═══════════════════════════════════════════════════ -->
+  <section id="compare">
+    <div class="container section-center">
+      <div class="reveal">
+        <span class="section-label" data-lang-content="de" class="active">Vergleich</span>
+        <span class="section-label" data-lang-content="en">Comparison</span>
+        <h2 class="section-title" data-lang-content="de" class="active">Ehrlicher Vergleich</h2>
+        <h2 class="section-title" data-lang-content="en">Honest comparison</h2>
+        <p class="section-sub" data-lang-content="de">
+          Wir zeigen transparent, wo VoiceFlow gl&auml;nzt &mdash; und wo andere Tools mehr bieten.
+        </p>
+        <p class="section-sub" data-lang-content="en">
+          We transparently show where VoiceFlow shines &mdash; and where others offer more.
+        </p>
+      </div>
+
+      <div class="compare-table-wrap reveal">
+        <!-- DE table -->
+        <table class="compare-table" data-lang-content="de">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>VoiceFlow</th>
+              <th>Andere Tools</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Preis</td><td class="check">Kostenlos &mdash; f&uuml;r immer</td><td>8&ndash;15 &euro;/Monat</td></tr>
+            <tr><td>Anmeldung n&ouml;tig</td><td class="check">Nein</td><td>Ja</td></tr>
+            <tr><td>Daten gespeichert</td><td class="check">Nein</td><td class="partial">Teilweise</td></tr>
+            <tr><td>Echtzeit-Transkription</td><td class="check">Ja</td><td class="check">Ja</td></tr>
+            <tr><td>Sprachen</td><td class="partial">6</td><td class="check">50+</td></tr>
+            <tr><td>Offline</td><td class="cross">Nein</td><td class="partial">Teilweise</td></tr>
+            <tr><td>F&uuml;llw&ouml;rter entfernen</td><td class="check">Ja</td><td class="check">Ja</td></tr>
+            <tr><td>Open Source</td><td class="check">Bald</td><td class="cross">Nein</td></tr>
+          </tbody>
+        </table>
+
+        <!-- EN table -->
+        <table class="compare-table" data-lang-content="en">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>VoiceFlow</th>
+              <th>Other Tools</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Price</td><td class="check">Free &mdash; forever</td><td>$8&ndash;15/month</td></tr>
+            <tr><td>Sign-up required</td><td class="check">No</td><td>Yes</td></tr>
+            <tr><td>Data stored</td><td class="check">No</td><td class="partial">Partially</td></tr>
+            <tr><td>Real-time transcription</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+            <tr><td>Languages</td><td class="partial">6</td><td class="check">50+</td></tr>
+            <tr><td>Offline</td><td class="cross">No</td><td class="partial">Partially</td></tr>
+            <tr><td>Filler word removal</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+            <tr><td>Open Source</td><td class="check">Soon</td><td class="cross">No</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TESTIMONIALS ═════════════════════════════════════════════════ -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="container section-center">
+      <div class="reveal">
+        <span class="section-label" data-lang-content="de" class="active">Feedback</span>
+        <span class="section-label" data-lang-content="en">Feedback</span>
+        <h2 class="section-title" data-lang-content="de" class="active">Was Nutzer sagen</h2>
+        <h2 class="section-title" data-lang-content="en">What users say</h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote data-lang-content="de" class="active">
+            &bdquo;Endlich eine Spracheingabe die einfach funktioniert &mdash; ohne Account, ohne monatliche Kosten. Nutze ich t&auml;glich f&uuml;r E-Mails.&ldquo;
+          </blockquote>
+          <blockquote data-lang-content="en">
+            "Finally a voice input that just works &mdash; no account, no monthly fees. I use it daily for emails."
+          </blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">[N]</div>
+            <div>
+              <div class="testimonial-name">[Name]</div>
+              <div class="testimonial-role" data-lang-content="de" class="active">[Beruf / Rolle]</div>
+              <div class="testimonial-role" data-lang-content="en">[Role / Title]</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote data-lang-content="de" class="active">
+            &bdquo;Die F&uuml;llwort-Entfernung ist genial. Ich diktiere Texte und sie kommen sauber raus &mdash; ohne &bdquo;&Auml;hm&ldquo; und &bdquo;Also&ldquo;.&ldquo;
+          </blockquote>
+          <blockquote data-lang-content="en">
+            "The filler word removal is genius. I dictate texts and they come out clean &mdash; no 'um' and 'like'."
+          </blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">[N]</div>
+            <div>
+              <div class="testimonial-name">[Name]</div>
+              <div class="testimonial-role" data-lang-content="de" class="active">[Beruf / Rolle]</div>
+              <div class="testimonial-role" data-lang-content="en">[Role / Title]</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+          <blockquote data-lang-content="de" class="active">
+            &bdquo;Super f&uuml;r schnelle Nachrichten in Slack und WhatsApp. Einziger Wunsch: mehr Sprachen! Aber f&uuml;r kostenlos absolut top.&ldquo;
+          </blockquote>
+          <blockquote data-lang-content="en">
+            "Great for quick messages in Slack and WhatsApp. Only wish: more languages! But for free, absolutely top-notch."
+          </blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">[N]</div>
+            <div>
+              <div class="testimonial-name">[Name]</div>
+              <div class="testimonial-role" data-lang-content="de" class="active">[Beruf / Rolle]</div>
+              <div class="testimonial-role" data-lang-content="en">[Role / Title]</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="testimonial-note" data-lang-content="de" class="active">[Hier echte Bewertungen einf&uuml;gen]</p>
+      <p class="testimonial-note" data-lang-content="en">[Insert real reviews here]</p>
+    </div>
+  </section>
+
+  <!-- ═══ FAQ ══════════════════════════════════════════════════════════ -->
+  <section id="faq">
+    <div class="container section-center">
+      <div class="reveal">
+        <span class="section-label">FAQ</span>
+        <h2 class="section-title" data-lang-content="de" class="active">H&auml;ufige Fragen</h2>
+        <h2 class="section-title" data-lang-content="en">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+            <span data-lang-content="de" class="active">Ist VoiceFlow wirklich kostenlos?</span>
+            <span data-lang-content="en">Is VoiceFlow really free?</span>
+            <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner" data-lang-content="de" class="active">
+              Ja, VoiceFlow ist und bleibt kostenlos. Es gibt keine versteckten Kosten, keine In-App-K&auml;ufe und kein Abo-Modell.
+              Die Spracherkennung l&auml;uft &uuml;ber die im Browser integrierte Web Speech API, die ebenfalls kostenlos ist.
+            </div>
+            <div class="faq-answer-inner" data-lang-content="en">
+              Yes, VoiceFlow is and will remain free. There are no hidden costs, no in-app purchases, and no subscription model.
+              Speech recognition runs via the browser's built-in Web Speech API, which is also free.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+            <span data-lang-content="de" class="active">Werden meine Daten gespeichert?</span>
+            <span data-lang-content="en">Is my data stored?</span>
+            <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner" data-lang-content="de" class="active">
+              Nein. VoiceFlow speichert keine Audio-Aufnahmen und keine Texte. Es gibt keinen Server, an den Daten gesendet werden.
+              Einziger Hinweis: Die Web Speech API sendet Audio an Google zur Verarbeitung &mdash; das wird vom Browser gesteuert, nicht von VoiceFlow.
+            </div>
+            <div class="faq-answer-inner" data-lang-content="en">
+              No. VoiceFlow stores no audio recordings and no text. There is no server that data is sent to.
+              One note: The Web Speech API sends audio to Google for processing &mdash; this is controlled by the browser, not by VoiceFlow.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+            <span data-lang-content="de" class="active">Welche Browser werden unterst&uuml;tzt?</span>
+            <span data-lang-content="en">Which browsers are supported?</span>
+            <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner" data-lang-content="de" class="active">
+              Google Chrome und alle Chromium-basierten Browser: Microsoft Edge, Brave, Opera, Vivaldi, Arc.
+              Firefox und Safari werden aktuell nicht unterst&uuml;tzt, da die Web Speech API dort eingeschr&auml;nkt ist.
+            </div>
+            <div class="faq-answer-inner" data-lang-content="en">
+              Google Chrome and all Chromium-based browsers: Microsoft Edge, Brave, Opera, Vivaldi, Arc.
+              Firefox and Safari are currently not supported as the Web Speech API is limited there.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+            <span data-lang-content="de" class="active">Funktioniert VoiceFlow offline?</span>
+            <span data-lang-content="en">Does VoiceFlow work offline?</span>
+            <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner" data-lang-content="de" class="active">
+              Nein, aktuell nicht. Die Web Speech API ben&ouml;tigt eine Internetverbindung f&uuml;r die Spracherkennung.
+              Wir planen, in Zukunft eine Offline-Option &uuml;ber Whisper (lokale KI) anzubieten.
+            </div>
+            <div class="faq-answer-inner" data-lang-content="en">
+              No, not currently. The Web Speech API requires an internet connection for speech recognition.
+              We plan to offer an offline option via Whisper (local AI) in the future.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+            <span data-lang-content="de" class="active">Wie genau ist die Spracherkennung?</span>
+            <span data-lang-content="en">How accurate is the speech recognition?</span>
+            <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner" data-lang-content="de" class="active">
+              Die Genauigkeit h&auml;ngt von der Web Speech API (Google) ab und ist bei klarer Aussprache und guter Mikrofonqualit&auml;t sehr hoch (95%+).
+              Bei Hintergrundger&auml;uschen oder Dialekt kann die Genauigkeit sinken. VoiceFlow verbessert den Text zus&auml;tzlich durch Nachverarbeitung.
+            </div>
+            <div class="faq-answer-inner" data-lang-content="en">
+              Accuracy depends on the Web Speech API (Google) and is very high (95%+) with clear speech and good microphone quality.
+              Background noise or strong accents may reduce accuracy. VoiceFlow additionally improves text through post-processing.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA BAND ═════════════════════════════════════════════════════ -->
+  <section class="cta-band">
+    <div class="container">
+      <div class="reveal">
+        <h2 class="section-title" data-lang-content="de" class="active">Bereit zum Diktieren?</h2>
+        <h2 class="section-title" data-lang-content="en">Ready to dictate?</h2>
+        <p class="section-sub" data-lang-content="de">
+          Installiere VoiceFlow in 10 Sekunden. Keine Anmeldung, kein Abo.
+        </p>
+        <p class="section-sub" data-lang-content="en">
+          Install VoiceFlow in 10 seconds. No sign-up, no subscription.
+        </p>
+        <a href="https://chrome.google.com/webstore/detail/voiceflow/[EXTENSION-ID]" class="btn-primary" target="_blank">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span data-lang-content="de" class="active">Jetzt kostenlos installieren</span>
+          <span data-lang-content="en">Install now for free</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══════════════════════════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+          </svg>
+          VoiceFlow
+        </div>
+
+        <ul class="footer-links">
+          <li><a href="legal.html#datenschutz" data-lang-content="de" class="active">Datenschutz</a><a href="legal.html#datenschutz" data-lang-content="en">Privacy</a></li>
+          <li><a href="legal.html#impressum" data-lang-content="de" class="active">Impressum</a><a href="legal.html#impressum" data-lang-content="en">Legal Notice</a></li>
+          <li><a href="legal.html#nutzung" data-lang-content="de" class="active">Nutzungsbedingungen</a><a href="legal.html#nutzung" data-lang-content="en">Terms</a></li>
+          <li><a href="mailto:Slobodan.Rendic.G@gmail.com" data-lang-content="de" class="active">Kontakt</a><a href="mailto:Slobodan.Rendic.G@gmail.com" data-lang-content="en">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-copy">
+        &copy; 2026 VoiceFlow &mdash; Slobodan Rendic &middot; Sankt Johann in Tirol, &Ouml;sterreich
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══ SCRIPT ═══════════════════════════════════════════════════════ -->
+  <script>
+    // ── Language toggle ──────────────────────────────────────────────
+    let currentLang = 'de';
+
+    document.querySelectorAll('[data-set-lang]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentLang = btn.getAttribute('data-set-lang');
+        document.documentElement.lang = currentLang;
+
+        document.querySelectorAll('[data-set-lang]').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-set-lang') === currentLang);
+        });
+
+        document.querySelectorAll('[data-lang-content]').forEach(el => {
+          el.classList.toggle('active', el.getAttribute('data-lang-content') === currentLang);
+        });
+      });
+    });
+
+    // ── Typing animation ─────────────────────────────────────────────
+    const sentences = {
+      de: [
+        'Hallo Team, hier ist ein kurzer Status-Update zum Projekt.',
+        'Bitte schickt mir die Unterlagen bis Freitag.',
+        'Ich bin heute im Homeoffice erreichbar.',
+      ],
+      en: [
+        'Hi team, here is a quick status update on the project.',
+        'Please send me the documents by Friday.',
+        'I am reachable from home office today.',
+      ],
+    };
+
+    const typedEl = document.getElementById('typedText');
+    let sentenceIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    let pauseCounter = 0;
+
+    function typeLoop() {
+      const list = sentences[currentLang] || sentences.de;
+      const current = list[sentenceIdx % list.length];
+
+      if (pauseCounter > 0) {
+        pauseCounter--;
+        requestAnimationFrame(() => setTimeout(typeLoop, 60));
+        return;
+      }
+
+      if (!isDeleting) {
+        typedEl.textContent = current.slice(0, charIdx + 1);
+        charIdx++;
+        if (charIdx >= current.length) {
+          isDeleting = true;
+          pauseCounter = 40;
+        }
+      } else {
+        typedEl.textContent = current.slice(0, charIdx - 1);
+        charIdx--;
+        if (charIdx <= 0) {
+          isDeleting = false;
+          sentenceIdx++;
+          pauseCounter = 8;
+        }
+      }
+
+      const speed = isDeleting ? 25 : 40 + Math.random() * 40;
+      requestAnimationFrame(() => setTimeout(typeLoop, speed));
+    }
+    typeLoop();
+
+    // ── Scroll reveal ────────────────────────────────────────────────
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>

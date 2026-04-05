@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoiceFlow — Impressum & Rechtliches</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #1a1a2e;
+      color: #e0e0f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+      padding: 0;
+    }
+
+    /* ── Top bar ─────────────────────────────────────────────────────────── */
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      background: #16162a;
+      border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .top-bar a.back {
+      color: #a0a0c0;
+      text-decoration: none;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.2s;
+    }
+
+    .top-bar a.back:hover { color: #8b5cf6; }
+
+    .top-bar .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .top-bar .brand svg { color: #8b5cf6; }
+
+    .lang-switch {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .lang-switch button {
+      background: transparent;
+      color: #a0a0c0;
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      padding: 0.3rem 0.9rem;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-switch button:hover { background: rgba(139, 92, 246, 0.1); }
+    .lang-switch button.active { background: #8b5cf6; color: #fff; border-color: #8b5cf6; }
+
+    /* ── Section navigation ──────────────────────────────────────────────── */
+
+    .section-nav {
+      display: flex;
+      gap: 0.25rem;
+      justify-content: center;
+      padding: 1rem 2rem;
+      background: rgba(22, 22, 42, 0.8);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      flex-wrap: wrap;
+    }
+
+    .section-nav button {
+      background: rgba(255, 255, 255, 0.04);
+      color: #a0a0c0;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.5rem 1.2rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .section-nav button:hover { background: rgba(139, 92, 246, 0.1); color: #e0e0f0; }
+    .section-nav button.active {
+      background: rgba(139, 92, 246, 0.15);
+      color: #fff;
+      border-color: #8b5cf6;
+    }
+
+    /* ── Content ─────────────────────────────────────────────────────────── */
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .legal-section { display: none; }
+    .legal-section.visible { display: block; }
+    .lang-block { display: none; }
+    .lang-block.visible { display: block; }
+
+    h1 {
+      font-size: 1.8rem;
+      color: #8b5cf6;
+      margin-bottom: 0.25rem;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: #a0a0c0;
+      margin-bottom: 0.3rem;
+    }
+
+    .updated {
+      font-size: 0.85rem;
+      color: #707090;
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      color: #8b5cf6;
+      margin-top: 2rem;
+      margin-bottom: 0.6rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: #c0c0e0;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p, li {
+      margin-bottom: 0.75rem;
+      color: #d0d0e8;
+    }
+
+    ul, ol {
+      padding-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    li { margin-bottom: 0.4rem; }
+
+    a { color: #8b5cf6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    strong { color: #e0e0f0; }
+
+    .info-box {
+      background: rgba(139, 92, 246, 0.08);
+      border-left: 3px solid #8b5cf6;
+      padding: 0.75rem 1rem;
+      border-radius: 0 6px 6px 0;
+      margin: 1rem 0;
+    }
+
+    .warning-box {
+      background: rgba(245, 158, 11, 0.08);
+      border-left: 3px solid #f59e0b;
+      padding: 0.75rem 1rem;
+      border-radius: 0 6px 6px 0;
+      margin: 1rem 0;
+    }
+
+    .warning-box p { color: #fcd34d; }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+
+    .data-table th, .data-table td {
+      text-align: left;
+      padding: 0.6rem 0.8rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .data-table th {
+      color: #a0a0c0;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    .data-table td { color: #d0d0e8; }
+
+    .contact-card {
+      background: rgba(139, 92, 246, 0.06);
+      border: 1px solid rgba(139, 92, 246, 0.15);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+
+    .contact-card p { margin-bottom: 0.3rem; }
+
+    code {
+      font-family: "SF Mono", Consolas, monospace;
+      background: rgba(139, 92, 246, 0.1);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+
+    /* ── Footer ──────────────────────────────────────────────────────────── */
+
+    .legal-footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      color: #707090;
+      font-size: 0.85rem;
+    }
+
+    .legal-footer a { color: #8b5cf6; }
+
+    @media (max-width: 640px) {
+      .top-bar { padding: 0.75rem 1rem; flex-wrap: wrap; gap: 0.5rem; }
+      .section-nav { padding: 0.75rem 1rem; }
+      .section-nav button { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
+      .container { padding: 1.5rem 1rem 3rem; }
+      h1 { font-size: 1.4rem; }
+      h2 { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ Top Bar ═══════════════════════════════════════════════════════ -->
+
+  <div class="top-bar">
+    <a href="index.html" class="back">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+      </svg>
+      Zur&uuml;ck
+    </a>
+
+    <div class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+        <line x1="12" y1="19" x2="12" y2="22"/>
+      </svg>
+      VoiceFlow
+    </div>
+
+    <div class="lang-switch">
+      <button id="btn-de" class="active" onclick="setLang('de')">DE</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+
+  <!-- ═══ Section Navigation ════════════════════════════════════════════ -->
+
+  <nav class="section-nav" id="sectionNav">
+    <button class="active" onclick="showSection('impressum')">Impressum</button>
+    <button onclick="showSection('datenschutz')">Datenschutz</button>
+    <button onclick="showSection('nutzung')">Nutzungsbedingungen</button>
+    <button onclick="showSection('lizenzen')">Lizenzen</button>
+  </nav>
+
+  <div class="container">
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         IMPRESSUM
+         ═══════════════════════════════════════════════════════════════════ -->
+
+    <div id="sec-impressum" class="legal-section visible">
+
+      <!-- DE -->
+      <div class="lang-block visible" data-lang="de">
+        <h1>Impressum</h1>
+        <p class="subtitle">Angaben gem&auml;&szlig; &sect;5 E-Commerce-Gesetz (ECG) und &sect;25 Mediengesetz</p>
+        <p class="updated">Stand: April 2026</p>
+
+        <h2>Diensteanbieter</h2>
+        <div class="contact-card">
+          <p><strong>Name:</strong> Slobodan Rendic</p>
+          <p><strong>Anschrift:</strong> Wiesenweg 5, 6380 Sankt Johann in Tirol, &Ouml;sterreich</p>
+          <p><strong>E-Mail:</strong> <a href="mailto:Slobodan.Rendic.G@gmail.com">Slobodan.Rendic.G@gmail.com</a></p>
+        </div>
+
+        <h2>Unternehmensgegenstand</h2>
+        <p>Softwareentwicklung</p>
+
+        <h2>Umsatzsteuer</h2>
+        <p>
+          Kleinunternehmer gem&auml;&szlig; <strong>&sect;6 Abs. 1 Z 27 UStG</strong>.
+          Umsatzsteuerbefreit &mdash; es wird keine Umsatzsteuer ausgewiesen.
+        </p>
+        <div class="info-box">
+          <p>UID-Nummer: [UID-NUMMER FALLS VORHANDEN]</p>
+        </div>
+
+        <h2>Zust&auml;ndige Beh&ouml;rde</h2>
+        <p>Bezirkshauptmannschaft Kitzbühel</p>
+
+        <h2>Medieninhaber (&sect;25 Mediengesetz)</h2>
+        <p>
+          <strong>Medieninhaber und Herausgeber:</strong> Slobodan Rendic<br>
+          <strong>Anschrift:</strong> Wiesenweg 5, 6380 Sankt Johann in Tirol, &Ouml;sterreich<br>
+          <strong>Unternehmensgegenstand:</strong> Softwareentwicklung<br>
+          <strong>Grundlegende Richtung:</strong> Information &uuml;ber und Bereitstellung der VoiceFlow-Software
+          zur Spracheingabe.
+        </p>
+
+        <h2>Haftungsausschluss</h2>
+        <h3>Haftung f&uuml;r Inhalte</h3>
+        <p>
+          Die Inhalte dieser Website und der VoiceFlow-Extension wurden mit gr&ouml;&szlig;ter
+          Sorgfalt erstellt. F&uuml;r die Richtigkeit, Vollst&auml;ndigkeit und Aktualit&auml;t
+          der Inhalte wird jedoch keine Gew&auml;hr &uuml;bernommen.
+        </p>
+
+        <h3>Haftung f&uuml;r Links</h3>
+        <p>
+          Diese Website enth&auml;lt Links zu externen Websites Dritter, auf deren Inhalte
+          kein Einfluss besteht. F&uuml;r die Inhalte der verlinkten Seiten ist stets der
+          jeweilige Anbieter verantwortlich.
+        </p>
+
+        <h2>Streitschlichtung</h2>
+        <p>
+          Die Europ&auml;ische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:
+          <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">https://ec.europa.eu/consumers/odr</a>.
+          Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
+          Verbraucherschlichtungsstelle teilzunehmen.
+        </p>
+      </div>
+
+      <!-- EN -->
+      <div class="lang-block" data-lang="en">
+        <h1>Legal Notice (Impressum)</h1>
+        <p class="subtitle">Information pursuant to &sect;5 Austrian E-Commerce Act (ECG) and &sect;25 Austrian Media Act</p>
+        <p class="updated">As of: April 2026</p>
+
+        <h2>Service Provider</h2>
+        <div class="contact-card">
+          <p><strong>Name:</strong> Slobodan Rendic</p>
+          <p><strong>Address:</strong> Wiesenweg 5, 6380 Sankt Johann in Tirol, Austria</p>
+          <p><strong>Email:</strong> <a href="mailto:Slobodan.Rendic.G@gmail.com">Slobodan.Rendic.G@gmail.com</a></p>
+        </div>
+
+        <h2>Business Activity</h2>
+        <p>Software Development</p>
+
+        <h2>VAT Information</h2>
+        <p>
+          Small business exemption pursuant to <strong>&sect;6 para. 1 no. 27 Austrian VAT Act (UStG)</strong>.
+          VAT-exempt &mdash; no VAT is charged.
+        </p>
+        <div class="info-box">
+          <p>VAT ID: [VAT ID IF APPLICABLE]</p>
+        </div>
+
+        <h2>Competent Authority</h2>
+        <p>District Authority Kitzb&uuml;hel (Bezirkshauptmannschaft Kitzb&uuml;hel), Austria</p>
+
+        <h2>Media Owner (&sect;25 Austrian Media Act)</h2>
+        <p>
+          <strong>Media owner and publisher:</strong> Slobodan Rendic<br>
+          <strong>Address:</strong> Wiesenweg 5, 6380 Sankt Johann in Tirol, Austria<br>
+          <strong>Business activity:</strong> Software Development<br>
+          <strong>Editorial direction:</strong> Information about and distribution of VoiceFlow voice input software.
+        </p>
+
+        <h2>Disclaimer</h2>
+        <h3>Liability for Content</h3>
+        <p>
+          The content of this website and the VoiceFlow extension has been prepared with the
+          utmost care. However, no guarantee is given for the accuracy, completeness, or
+          timeliness of the content.
+        </p>
+
+        <h3>Liability for Links</h3>
+        <p>
+          This website contains links to external third-party websites over whose content
+          we have no influence. The respective provider is always responsible for the content
+          of linked pages.
+        </p>
+
+        <h2>Dispute Resolution</h2>
+        <p>
+          The European Commission provides an Online Dispute Resolution (ODR) platform:
+          <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">https://ec.europa.eu/consumers/odr</a>.
+          We are neither willing nor obliged to participate in dispute resolution proceedings
+          before a consumer arbitration board.
+        </p>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         DATENSCHUTZ
+         ═══════════════════════════════════════════════════════════════════ -->
+
+    <div id="sec-datenschutz" class="legal-section">
+
+      <!-- DE -->
+      <div class="lang-block visible" data-lang="de">
+        <h1>Datenschutzerkl&auml;rung</h1>
+        <p class="subtitle">gem&auml;&szlig; Art. 13 und 14 DSGVO</p>
+        <p class="updated">Stand: April 2026</p>
+
+        <h2>1. Verantwortlicher</h2>
+        <div class="contact-card">
+          <p><strong>Slobodan Rendic</strong></p>
+          <p>Wiesenweg 5</p>
+          <p>6380 Sankt Johann in Tirol, &Ouml;sterreich</p>
+          <p>E-Mail: <a href="mailto:Slobodan.Rendic.G@gmail.com">Slobodan.Rendic.G@gmail.com</a></p>
+        </div>
+
+        <h2>2. Grunds&auml;tze der Datenverarbeitung</h2>
+        <p>
+          VoiceFlow wurde nach dem Grundsatz <strong>&bdquo;Privacy by Design&ldquo;</strong> entwickelt.
+          Die Extension verarbeitet <strong>keine personenbezogenen Daten</strong>. Es gibt:
+        </p>
+        <ul>
+          <li>Keinen Account und keine Registrierung</li>
+          <li>Keine Cookies</li>
+          <li>Kein Tracking und keine Analytics</li>
+          <li>Keine Daten&uuml;bermittlung an eigene Server</li>
+          <li>Keine Speicherung von Audio-Aufnahmen</li>
+        </ul>
+
+        <h2>3. Web Speech API &mdash; Hinweis zur Spracherkennung</h2>
+        <div class="warning-box">
+          <p>
+            <strong>Wichtiger Hinweis:</strong> VoiceFlow nutzt die <strong>Web Speech API</strong>
+            des Browsers f&uuml;r die Spracherkennung. Bei Chromium-basierten Browsern
+            (z.&nbsp;B. Google Chrome) werden Audiodaten vom <strong>Browser an Google-Server</strong>
+            gesendet, um die Spracherkennung durchzuf&uuml;hren.
+          </p>
+        </div>
+        <p>Diese Datenverarbeitung wird durch den Browser (nicht durch VoiceFlow) gesteuert und unterliegt den Datenschutzbestimmungen von Google:</p>
+        <ul>
+          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Datenschutzerkl&auml;rung</a></li>
+          <li><a href="https://policies.google.com/terms" target="_blank" rel="noopener">Google Nutzungsbedingungen</a></li>
+        </ul>
+        <p>
+          VoiceFlow hat <strong>keinen Zugriff</strong> auf die zwischen Browser und Google
+          &uuml;bertragenen Audiodaten und kann diese weder einsehen, speichern noch beeinflussen.
+        </p>
+
+        <h2>4. Chrome Extension &mdash; Berechtigungen</h2>
+        <p>VoiceFlow ben&ouml;tigt folgende Browser-Berechtigungen:</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Berechtigung</th><th>Zweck</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>activeTab</code></td>
+              <td>Zugriff auf das aktive Tab, um den diktierten Text in das fokussierte Textfeld einzuf&uuml;gen.</td>
+            </tr>
+            <tr>
+              <td><code>storage</code></td>
+              <td>Lokale Speicherung Ihrer Einstellungen (Sprache, Aktivierungsstatus, Textverarbeitungsoptionen) in Chrome Storage. Diese Daten verlassen Ihren Browser nicht.</td>
+            </tr>
+            <tr>
+              <td><code>clipboardWrite</code></td>
+              <td>Schreiben des diktierten Textes in die Zwischenablage (Diktat-Fenster-Modus).</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>5. Lokale Datenspeicherung</h2>
+        <p>
+          VoiceFlow speichert ausschlie&szlig;lich Ihre <strong>Einstellungen</strong> lokal
+          im Browser (Chrome Storage Sync). Dazu geh&ouml;ren:
+        </p>
+        <ul>
+          <li>Ausgew&auml;hlte Sprache</li>
+          <li>Aktivierungsstatus</li>
+          <li>Textverarbeitungsoptionen (F&uuml;llw&ouml;rter, Gro&szlig;schreibung, etc.)</li>
+          <li>Modus (Text/Terminal)</li>
+        </ul>
+        <p>
+          Diese Daten enthalten <strong>keine personenbezogenen Informationen</strong> und
+          k&ouml;nnen jederzeit durch Deinstallation der Extension oder &uuml;ber die
+          Chrome-Einstellungen gel&ouml;scht werden.
+        </p>
+
+        <h2>6. Rechte der betroffenen Personen</h2>
+        <p>
+          Da VoiceFlow keine personenbezogenen Daten verarbeitet, greifen die
+          Betroffenenrechte nach DSGVO in der Praxis nicht. Der Vollst&auml;ndigkeit halber
+          weisen wir auf Ihre Rechte hin:
+        </p>
+        <ul>
+          <li><strong>Art. 15 DSGVO</strong> &mdash; Recht auf Auskunft</li>
+          <li><strong>Art. 16 DSGVO</strong> &mdash; Recht auf Berichtigung</li>
+          <li><strong>Art. 17 DSGVO</strong> &mdash; Recht auf L&ouml;schung (&bdquo;Recht auf Vergessenwerden&ldquo;)</li>
+          <li><strong>Art. 18 DSGVO</strong> &mdash; Recht auf Einschr&auml;nkung der Verarbeitung</li>
+          <li><strong>Art. 20 DSGVO</strong> &mdash; Recht auf Daten&uuml;bertragbarkeit</li>
+          <li><strong>Art. 21 DSGVO</strong> &mdash; Widerspruchsrecht</li>
+        </ul>
+
+        <h2>7. Beschwerderecht</h2>
+        <p>
+          Sie haben das Recht, sich bei der zust&auml;ndigen Aufsichtsbeh&ouml;rde zu beschweren:
+        </p>
+        <div class="contact-card">
+          <p><strong>&Ouml;sterreichische Datenschutzbeh&ouml;rde</strong></p>
+          <p>Barichgasse 40&ndash;42, 1030 Wien</p>
+          <p>Telefon: +43 1 52 152-0</p>
+          <p>E-Mail: <a href="mailto:dsb@dsb.gv.at">dsb@dsb.gv.at</a></p>
+          <p>Website: <a href="https://www.dsb.gv.at" target="_blank" rel="noopener">www.dsb.gv.at</a></p>
+        </div>
+
+        <h2>8. Kontakt f&uuml;r Datenschutzanfragen</h2>
+        <p>
+          Bei Fragen zum Datenschutz wenden Sie sich bitte an:
+        </p>
+        <div class="contact-card">
+          <p><strong>Slobodan Rendic</strong></p>
+          <p>E-Mail: <a href="mailto:Slobodan.Rendic.G@gmail.com">Slobodan.Rendic.G@gmail.com</a></p>
+        </div>
+      </div>
+
+      <!-- EN -->
+      <div class="lang-block" data-lang="en">
+        <h1>Privacy Policy</h1>
+        <p class="subtitle">pursuant to Art. 13 and 14 GDPR</p>
+        <p class="updated">As of: April 2026</p>
+
+        <h2>1. Data Controller</h2>
+        <div class="contact-card">
+          <p><strong>Slobodan Rendic</strong></p>
+          <p>Wiesenweg 5</p>
+          <p>6380 Sankt Johann in Tirol, Austria</p>
+          <p>Email: <a href="mailto:Slobodan.Rendic.G@gmail.com">Slobodan.Rendic.G@gmail.com</a></p>
+        </div>
+
+        <h2>2. Data Processing Principles</h2>
+        <p>
+          VoiceFlow was built with a <strong>"Privacy by Design"</strong> approach.
+          The extension processes <strong>no personal data</strong>. There is:
+        </p>
+        <ul>
+          <li>No account or registration required</li>
+          <li>No cookies</li>
+          <li>No tracking or analytics</li>
+          <li>No data transmission to our own servers</li>
+          <li>No storage of audio recordings</li>
+        </ul>
+
+        <h2>3. Web Speech API &mdash; Speech Recognition Notice</h2>
+        <div class="warning-box">
+          <p>
+            <strong>Important notice:</strong> VoiceFlow uses the browser's <strong>Web Speech API</strong>
+            for speech recognition. In Chromium-based browsers (e.g. Google Chrome), audio data
+            is sent <strong>by the browser to Google's servers</strong> to perform speech recognition.
+          </p>
+        </div>
+        <p>This data processing is controlled by the browser (not by VoiceFlow) and is subject to Google's privacy policies:</p>
+        <ul>
+          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
+          <li><a href="https://policies.google.com/terms" target="_blank" rel="noopener">Google Terms of Service</a></li>
+        </ul>
+        <p>
+          VoiceFlow has <strong>no access</strong> to the audio data transmitted between the
+          browser and Google and cannot view, store, or influence it.
+        </p>
+
+        <h2>4. Chrome Extension &mdash; Permissions</h2>
+        <p>VoiceFlow requires the following browser permissions:</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Permission</th><th>Purpose</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>activeTab</code></td>
+              <td>Access to the active tab to insert dictated text into the focused text field.</td>
+            </tr>
+            <tr>
+              <td><code>storage</code></td>
+              <td>Local storage of your settings (language, activation status, text processing options) in Chrome Storage. This data does not leave your browser.</td>
+            </tr>
+            <tr>
+              <td><code>clipboardWrite</code></td>
+              <td>Writing dictated text to the clipboard (dictation window mode).</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>5. Local Data Storage</h2>
+        <p>
+          VoiceFlow exclusively stores your <strong>settings</strong> locally in the browser
+          (Chrome Storage Sync). These include:
+        </p>
+        <ul>
+          <li>Selected language</li>
+          <li>Activation status</li>
+          <li>Text processing options (filler words, capitalization, etc.)</li>
+          <li>Mode (Text/Terminal)</li>
+        </ul>
+        <p>
+          This data contains <strong>no personal information</strong> and can be deleted
+          at any time by uninstalling the extension or through Chrome settings.
+        </p>
+
+        <h2>6. Rights of Data Subjects</h2>
+        <p>
+          Since VoiceFlow does not process personal data, the data subject rights under
+          GDPR do not practically apply. For completeness, we note your rights:
+        </p>
+        <ul>
+          <li><strong>Art. 15 GDPR</strong> &mdash; Right of access</li>
+          <li><strong>Art. 16 GDPR</strong> &mdash; Right to rectification</li>
+          <li><strong>Art. 17 GDPR</strong> &mdash; Right to erasure ("right to be forgotten")</li>
+          <li><strong>Art. 18 GDPR</strong> &mdash; Right to restriction of processing</li>
+          <li><strong>Art. 20 GDPR</strong> &mdash; Right to data portability</li>
+          <li><strong>Art. 21 GDPR</strong> &mdash; Right to object</li>
+        </ul>
+
+        <h2>7. Right to Lodge a Complaint</h2>
+        <p>
+          You have the right to lodge a complaint with the competent supervisory authority:
+        </p>
+        <div class="contact-card">
+          <p><strong>Austrian Data Protection Authority</strong></p>
+          <p>(Datenschutzbeh&ouml;rde)</p>
+          <p>Barichgasse 40&ndash;42, 1030 Vienna, Austria</p>
+          <p>Phone: +43 1 52 152-0</p>
+          <p>Email: <a href="mailto:dsb@dsb.gv.at">dsb@dsb.gv.at</a></p>
+          <p>Website: <a href="https://www.dsb.gv.at" target="_blank" rel="noopener">www.dsb.gv.at</a></p>
+        </div>
+
+        <h2>8. Contact for Privacy Inquiries</h2>
+        <p>For privacy-related questions, please contact:</p>
+        <div class="contact-card">
+          <p><strong>Slobodan Rendic</strong></p>
+          <p>Email: <a href="mailto:Slobodan.Rendic.G@gmail.com">Slobodan.Rendic.G@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         NUTZUNGSBEDINGUNGEN
+         ═══════════════════════════════════════════════════════════════════ -->
+
+    <div id="sec-nutzung" class="legal-section">
+
+      <!-- DE -->
+      <div class="lang-block visible" data-lang="de">
+        <h1>Nutzungsbedingungen</h1>
+        <p class="subtitle">f&uuml;r die VoiceFlow Chrome Extension</p>
+        <p class="updated">Stand: April 2026</p>
+
+        <h2>1. Geltungsbereich</h2>
+        <p>
+          Diese Nutzungsbedingungen gelten f&uuml;r die Nutzung der VoiceFlow Chrome Extension
+          (&bdquo;VoiceFlow&ldquo; oder &bdquo;die Extension&ldquo;), bereitgestellt von
+          Slobodan Rendic, Wiesenweg 5, 6380 Sankt Johann in Tirol, &Ouml;sterreich.
+        </p>
+        <p>
+          Mit der Installation und Nutzung von VoiceFlow erkl&auml;ren Sie sich mit diesen
+          Nutzungsbedingungen einverstanden.
+        </p>
+
+        <h2>2. Leistungsbeschreibung</h2>
+        <p>
+          VoiceFlow ist eine <strong>kostenlose</strong> Browser-Extension zur Spracheingabe.
+          Sie wandelt gesprochene Sprache in Echtzeit in Text um und f&uuml;gt diesen in
+          Textfelder ein. Die Extension wird &bdquo;as is&ldquo; (wie besehen) bereitgestellt.
+        </p>
+
+        <h2>3. Kosten</h2>
+        <p>
+          Die Nutzung von VoiceFlow ist <strong>kostenlos</strong>. Es fallen keine
+          Geb&uuml;hren, Abonnements oder In-App-K&auml;ufe an.
+        </p>
+
+        <h2>4. Verf&uuml;gbarkeit</h2>
+        <p>
+          Es besteht <strong>kein Anspruch</strong> auf ununterbrochene Verf&uuml;gbarkeit
+          von VoiceFlow. Die Spracherkennung h&auml;ngt von der Web Speech API des Browsers
+          ab, deren Verf&uuml;gbarkeit au&szlig;erhalb unseres Einflussbereichs liegt.
+        </p>
+
+        <h2>5. Genauigkeit</h2>
+        <p>
+          Die Spracherkennung erfolgt &uuml;ber die Web Speech API und ist
+          <strong>nicht fehlerfrei</strong>. VoiceFlow &uuml;bernimmt keine Garantie f&uuml;r
+          die Genauigkeit der Transkription. Der Nutzer ist verpflichtet, den diktierten
+          Text vor dem Absenden zu &uuml;berpr&uuml;fen.
+        </p>
+
+        <h2>6. Nutzerverantwortung</h2>
+        <p>
+          Der Nutzer ist f&uuml;r den <strong>Inhalt seiner Diktate</strong> selbst verantwortlich.
+          VoiceFlow &uuml;bernimmt keine Haftung f&uuml;r Inhalte, die durch die Extension
+          erstellt oder &uuml;bermittelt werden.
+        </p>
+
+        <h2>7. Haftungsausschluss</h2>
+        <p>
+          Die Haftung f&uuml;r leichte Fahrl&auml;ssigkeit wird ausgeschlossen, soweit
+          dies gesetzlich zul&auml;ssig ist. Dies gilt insbesondere f&uuml;r:
+        </p>
+        <ul>
+          <li>Fehlerhafte Transkriptionen</li>
+          <li>Datenverlust durch unsachgem&auml;&szlig;e Nutzung</li>
+          <li>Ausfallzeiten der Spracherkennung</li>
+          <li>Sch&auml;den durch die Nutzung der Web Speech API</li>
+        </ul>
+        <p>
+          Die Haftung f&uuml;r Vorsatz und grobe Fahrl&auml;ssigkeit sowie die Haftung
+          nach dem Produkthaftungsgesetz bleiben unber&uuml;hrt.
+        </p>
+
+        <h2>8. &Auml;nderungen</h2>
+        <p>
+          Wir behalten uns vor, diese Nutzungsbedingungen jederzeit zu &auml;ndern.
+          &Auml;nderungen werden &uuml;ber die Extension oder die Website bekannt gegeben.
+          Die weitere Nutzung nach &Auml;nderung gilt als Zustimmung.
+        </p>
+
+        <h2>9. Anwendbares Recht und Gerichtsstand</h2>
+        <p>
+          Es gilt <strong>&ouml;sterreichisches Recht</strong> unter Ausschluss des
+          UN-Kaufrechts. Gerichtsstand ist <strong>Innsbruck</strong>, &Ouml;sterreich.
+        </p>
+        <p>
+          F&uuml;r Verbraucher im Sinne des Konsumentenschutzgesetzes (KSchG) gelten die
+          zwingenden Bestimmungen des Konsumentenschutzrechts am Wohnsitz des Verbrauchers.
+        </p>
+      </div>
+
+      <!-- EN -->
+      <div class="lang-block" data-lang="en">
+        <h1>Terms of Use</h1>
+        <p class="subtitle">for the VoiceFlow Chrome Extension</p>
+        <p class="updated">As of: April 2026</p>
+
+        <h2>1. Scope</h2>
+        <p>
+          These Terms of Use apply to the use of the VoiceFlow Chrome Extension
+          ("VoiceFlow" or "the Extension"), provided by Slobodan Rendic,
+          Wiesenweg 5, 6380 Sankt Johann in Tirol, Austria.
+        </p>
+        <p>
+          By installing and using VoiceFlow, you agree to these Terms of Use.
+        </p>
+
+        <h2>2. Description of Service</h2>
+        <p>
+          VoiceFlow is a <strong>free</strong> browser extension for voice input.
+          It converts spoken language into text in real time and inserts it into text fields.
+          The extension is provided "as is".
+        </p>
+
+        <h2>3. Costs</h2>
+        <p>
+          The use of VoiceFlow is <strong>free of charge</strong>. There are no fees,
+          subscriptions, or in-app purchases.
+        </p>
+
+        <h2>4. Availability</h2>
+        <p>
+          There is <strong>no guarantee</strong> of uninterrupted availability of VoiceFlow.
+          Speech recognition depends on the browser's Web Speech API, whose availability
+          is beyond our control.
+        </p>
+
+        <h2>5. Accuracy</h2>
+        <p>
+          Speech recognition is performed via the Web Speech API and is <strong>not error-free</strong>.
+          VoiceFlow does not guarantee the accuracy of transcription. Users are obligated
+          to review dictated text before sending.
+        </p>
+
+        <h2>6. User Responsibility</h2>
+        <p>
+          The user is solely responsible for the <strong>content of their dictations</strong>.
+          VoiceFlow assumes no liability for content created or transmitted through the extension.
+        </p>
+
+        <h2>7. Limitation of Liability</h2>
+        <p>
+          Liability for slight negligence is excluded to the extent permitted by law.
+          This applies in particular to:
+        </p>
+        <ul>
+          <li>Erroneous transcriptions</li>
+          <li>Data loss due to improper use</li>
+          <li>Speech recognition downtime</li>
+          <li>Damages arising from the use of the Web Speech API</li>
+        </ul>
+        <p>
+          Liability for intent and gross negligence, as well as liability under the
+          Austrian Product Liability Act, remains unaffected.
+        </p>
+
+        <h2>8. Changes</h2>
+        <p>
+          We reserve the right to modify these Terms of Use at any time. Changes will
+          be announced through the extension or website. Continued use after changes
+          constitutes acceptance.
+        </p>
+
+        <h2>9. Governing Law and Jurisdiction</h2>
+        <p>
+          <strong>Austrian law</strong> applies, excluding the UN Convention on Contracts
+          for the International Sale of Goods (CISG). The place of jurisdiction is
+          <strong>Innsbruck</strong>, Austria.
+        </p>
+        <p>
+          For consumers within the meaning of the Austrian Consumer Protection Act (KSchG),
+          the mandatory provisions of consumer protection law at the consumer's place of
+          residence apply.
+        </p>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         OPEN SOURCE LIZENZEN
+         ═══════════════════════════════════════════════════════════════════ -->
+
+    <div id="sec-lizenzen" class="legal-section">
+
+      <!-- DE -->
+      <div class="lang-block visible" data-lang="de">
+        <h1>Open-Source-Lizenzen</h1>
+        <p class="subtitle">Verwendete Technologien und Drittanbieter-Hinweise</p>
+        <p class="updated">Stand: April 2026</p>
+
+        <h2>Web Speech API</h2>
+        <p>
+          VoiceFlow nutzt die <strong>Web Speech API</strong> f&uuml;r die Spracherkennung.
+          Diese API wird vom Browser (Google Chrome) bereitgestellt und ist ein
+          Web-Standard des W3C.
+        </p>
+        <ul>
+          <li>Anbieter: Google (in Chromium-basierten Browsern)</li>
+          <li>Spezifikation: <a href="https://wicg.github.io/speech-api/" target="_blank" rel="noopener">W3C Web Speech API</a></li>
+        </ul>
+
+        <h2>Chrome Extension APIs</h2>
+        <p>
+          VoiceFlow verwendet die <strong>Chrome Extension APIs</strong> (Manifest V3)
+          f&uuml;r die Integration in den Browser.
+        </p>
+        <ul>
+          <li>Anbieter: Google</li>
+          <li>Dokumentation: <a href="https://developer.chrome.com/docs/extensions/" target="_blank" rel="noopener">Chrome Extensions Developer Guide</a></li>
+        </ul>
+
+        <h2>Drittanbieter-Bibliotheken</h2>
+        <div class="info-box">
+          <p>
+            VoiceFlow verwendet <strong>keine Open-Source-Bibliotheken von Drittanbietern</strong>
+            zur Laufzeit. Die gesamte Textverarbeitung (F&uuml;llwort-Entfernung, Interpunktion,
+            Sprachbefehle, Zahlenformatierung) erfolgt &uuml;ber eigenen, lokal ausgef&uuml;hrten Code.
+          </p>
+        </div>
+        <p>
+          Folgende Werkzeuge werden ausschlie&szlig;lich zur <strong>Entwicklung</strong> verwendet
+          (nicht im ausgelieferten Produkt enthalten):
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Werkzeug</th><th>Lizenz</th><th>Verwendung</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>TypeScript</td>
+              <td>Apache 2.0</td>
+              <td>Programmiersprache</td>
+            </tr>
+            <tr>
+              <td>esbuild</td>
+              <td>MIT</td>
+              <td>Build-Tool / Bundler</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- EN -->
+      <div class="lang-block" data-lang="en">
+        <h1>Open Source Licenses</h1>
+        <p class="subtitle">Technologies and Third-Party Notices</p>
+        <p class="updated">As of: April 2026</p>
+
+        <h2>Web Speech API</h2>
+        <p>
+          VoiceFlow uses the <strong>Web Speech API</strong> for speech recognition.
+          This API is provided by the browser (Google Chrome) and is a W3C web standard.
+        </p>
+        <ul>
+          <li>Provider: Google (in Chromium-based browsers)</li>
+          <li>Specification: <a href="https://wicg.github.io/speech-api/" target="_blank" rel="noopener">W3C Web Speech API</a></li>
+        </ul>
+
+        <h2>Chrome Extension APIs</h2>
+        <p>
+          VoiceFlow uses the <strong>Chrome Extension APIs</strong> (Manifest V3)
+          for browser integration.
+        </p>
+        <ul>
+          <li>Provider: Google</li>
+          <li>Documentation: <a href="https://developer.chrome.com/docs/extensions/" target="_blank" rel="noopener">Chrome Extensions Developer Guide</a></li>
+        </ul>
+
+        <h2>Third-Party Libraries</h2>
+        <div class="info-box">
+          <p>
+            VoiceFlow uses <strong>no third-party open source libraries</strong> at runtime.
+            All text processing (filler word removal, punctuation, voice commands,
+            number formatting) is performed by proprietary, locally executed code.
+          </p>
+        </div>
+        <p>
+          The following tools are used exclusively for <strong>development</strong>
+          (not included in the distributed product):
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Tool</th><th>License</th><th>Usage</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>TypeScript</td>
+              <td>Apache 2.0</td>
+              <td>Programming language</td>
+            </tr>
+            <tr>
+              <td>esbuild</td>
+              <td>MIT</td>
+              <td>Build tool / Bundler</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══ Footer ════════════════════════════════════════════════════════ -->
+
+  <footer class="legal-footer">
+    <p>&copy; 2026 VoiceFlow &mdash; Slobodan Rendic</p>
+    <p style="margin-top: 0.5rem;">
+      <a href="index.html">Startseite</a> &middot;
+      <a href="legal.html#impressum" onclick="showSection('impressum')">Impressum</a> &middot;
+      <a href="legal.html#datenschutz" onclick="showSection('datenschutz')">Datenschutz</a> &middot;
+      <a href="legal.html#nutzung" onclick="showSection('nutzung')">Nutzungsbedingungen</a>
+    </p>
+  </footer>
+
+  <!-- ═══ Script ════════════════════════════════════════════════════════ -->
+
+  <script>
+    let currentLang = 'de';
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('btn-de').classList.toggle('active', lang === 'de');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.querySelectorAll('.lang-block').forEach(el => {
+        el.classList.toggle('visible', el.getAttribute('data-lang') === lang);
+      });
+      // Update nav labels
+      const labels = lang === 'de'
+        ? ['Impressum', 'Datenschutz', 'Nutzungsbedingungen', 'Lizenzen']
+        : ['Legal Notice', 'Privacy Policy', 'Terms of Use', 'Licenses'];
+      document.querySelectorAll('.section-nav button').forEach((btn, i) => {
+        btn.textContent = labels[i];
+      });
+    }
+
+    function showSection(id) {
+      document.querySelectorAll('.legal-section').forEach(s => s.classList.remove('visible'));
+      const target = document.getElementById('sec-' + id);
+      if (target) target.classList.add('visible');
+      document.querySelectorAll('.section-nav button').forEach(btn => btn.classList.remove('active'));
+      const sections = ['impressum', 'datenschutz', 'nutzung', 'lizenzen'];
+      const idx = sections.indexOf(id);
+      if (idx >= 0) document.querySelectorAll('.section-nav button')[idx].classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Handle hash navigation
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash) showSection(hash);
+    });
+
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash) showSection(hash);
+    });
+  </script>
+</body>
+</html>

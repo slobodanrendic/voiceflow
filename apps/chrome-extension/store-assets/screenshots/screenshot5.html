@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>Kostenlos vs. Abo</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  body {
+    width: 1280px;
+    height: 800px;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #1a1a2e;
+    background: linear-gradient(160deg, #1a1a2e 0%, #0f172a 40%, #1e1b4b 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(139,92,246,0.04) 1px, transparent 0);
+    background-size: 40px 40px;
+  }
+
+  .glow-1 {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 70%);
+    top: -150px; left: 200px;
+    border-radius: 50%;
+  }
+  .glow-2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(34,197,94,0.06) 0%, transparent 70%);
+    bottom: -100px; right: 200px;
+    border-radius: 50%;
+  }
+
+  .title-badge {
+    margin-top: 40px;
+    background: rgba(34,197,94,0.15);
+    border: 1px solid rgba(34,197,94,0.3);
+    color: #86efac;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 24px;
+    border-radius: 100px;
+    z-index: 5;
+  }
+  .main-title {
+    margin-top: 16px;
+    color: #ffffff;
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    z-index: 5;
+  }
+  .main-title span {
+    background: linear-gradient(135deg, #22c55e, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Price badge */
+  .price-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 12px;
+    z-index: 5;
+  }
+  .price-badge {
+    font-size: 64px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+  .price-detail {
+    color: #94a3b8;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .price-detail strong {
+    color: #e2e8f0;
+  }
+
+  /* Table */
+  .comparison-table {
+    margin-top: 36px;
+    width: 900px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+    z-index: 5;
+  }
+
+  .table-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .table-header .th {
+    padding: 16px 24px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .table-header .th:nth-child(2) {
+    background: rgba(139,92,246,0.08);
+    color: #c4b5fd;
+    border-left: 1px solid rgba(139,92,246,0.15);
+    border-right: 1px solid rgba(139,92,246,0.15);
+    text-align: center;
+  }
+  .table-header .th:nth-child(3) {
+    text-align: center;
+  }
+
+  /* VoiceFlow header highlight */
+  .vf-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .vf-header .logo-sq {
+    width: 22px; height: 22px;
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: white;
+    font-weight: 800;
+  }
+
+  .table-body {
+    background: rgba(15,23,42,0.5);
+  }
+  .table-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .table-row:last-child {
+    border-bottom: none;
+  }
+  .table-row .td {
+    padding: 14px 24px;
+    font-size: 14px;
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+  }
+  .table-row .td:nth-child(2) {
+    background: rgba(139,92,246,0.04);
+    border-left: 1px solid rgba(139,92,246,0.08);
+    border-right: 1px solid rgba(139,92,246,0.08);
+    justify-content: center;
+    font-weight: 600;
+  }
+  .table-row .td:nth-child(3) {
+    justify-content: center;
+    color: #64748b;
+  }
+
+  .feature-name {
+    font-weight: 500;
+  }
+
+  /* Check and X marks */
+  .check {
+    color: #22c55e;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .partial {
+    color: #f59e0b;
+    font-size: 13px;
+  }
+  .negative {
+    color: #ef4444;
+    font-size: 13px;
+  }
+  .highlight-green {
+    color: #22c55e;
+    font-weight: 700;
+  }
+  .highlight-purple {
+    color: #c4b5fd;
+    font-weight: 600;
+  }
+  .muted {
+    color: #64748b;
+  }
+
+  /* Price cell special */
+  .price-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .price-cell .amount {
+    font-size: 22px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .price-cell .period {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 400;
+  }
+  .price-cell-competitor .amount {
+    font-size: 16px;
+    color: #ef4444;
+    font-weight: 600;
+    -webkit-text-fill-color: #ef4444;
+    background: none;
+  }
+
+  /* Alternating row color */
+  .table-row:nth-child(even) {
+    background: rgba(255,255,255,0.015);
+  }
+</style>
+</head>
+<body>
+  <div class="glow-1"></div>
+  <div class="glow-2"></div>
+
+  <div class="title-badge">Keine versteckten Kosten</div>
+  <div class="main-title">Für immer <span>kostenlos</span></div>
+
+  <div class="price-row">
+    <div class="price-badge">0&euro;</div>
+    <div class="price-detail">
+      <strong>Kein Abo. Keine Kreditkarte.</strong><br>
+      Alle Features inklusive, für immer.
+    </div>
+  </div>
+
+  <div class="comparison-table">
+    <div class="table-header">
+      <div class="th">Feature</div>
+      <div class="th">
+        <div class="vf-header">
+          <div class="logo-sq">V</div>
+          VoiceFlow
+        </div>
+      </div>
+      <div class="th">Andere Tools</div>
+    </div>
+    <div class="table-body">
+      <div class="table-row">
+        <div class="td"><span class="feature-name">Preis</span></div>
+        <div class="td">
+          <div class="price-cell">
+            <span class="amount">Kostenlos</span>
+          </div>
+        </div>
+        <div class="td">
+          <div class="price-cell price-cell-competitor">
+            <span class="amount">10-20&euro;/Monat</span>
+          </div>
+        </div>
+      </div>
+      <div class="table-row">
+        <div class="td"><span class="feature-name">Spracheingabe</span></div>
+        <div class="td"><span class="check">&#10003;</span></div>
+        <div class="td"><span class="check">&#10003;</span></div>
+      </div>
+      <div class="table-row">
+        <div class="td"><span class="feature-name">Füllwörter entfernen</span></div>
+        <div class="td"><span class="check">&#10003;</span></div>
+        <div class="td"><span class="check">&#10003;</span></div>
+      </div>
+      <div class="table-row">
+        <div class="td"><span class="feature-name">Sprachbefehle</span></div>
+        <div class="td"><span class="check">&#10003;</span></div>
+        <div class="td"><span class="partial">teilweise</span></div>
+      </div>
+      <div class="table-row">
+        <div class="td"><span class="feature-name">Multi-Sprache</span></div>
+        <div class="td"><span class="highlight-purple">6 Sprachen</span></div>
+        <div class="td"><span class="muted">variiert</span></div>
+      </div>
+      <div class="table-row">
+        <div class="td"><span class="feature-name">Datenschutz</span></div>
+        <div class="td"><span class="highlight-green">Lokal, kein Tracking</span></div>
+        <div class="td"><span class="negative">Cloud, Daten auf Servern</span></div>
+      </div>
+      <div class="table-row">
+        <div class="td"><span class="feature-name">Abo nötig?</span></div>
+        <div class="td"><span class="highlight-green">Nein, nie</span></div>
+        <div class="td"><span class="negative">Ja</span></div>
+      </div>
+      <div class="table-row">
+        <div class="td"><span class="feature-name">Open Source</span></div>
+        <div class="td"><span class="highlight-purple">Bald</span></div>
+        <div class="td"><span class="negative">Nein</span></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoiceFlow — Datenschutz / Privacy</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #1a1a2e;
+      color: #e0e0f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .lang-toggle {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: flex-end;
+      margin-bottom: 2rem;
+    }
+
+    .lang-toggle button {
+      background: transparent;
+      color: #e0e0f0;
+      border: 1px solid #8b5cf6;
+      padding: 0.4rem 1.2rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .lang-toggle button:hover {
+      background: rgba(139, 92, 246, 0.15);
+    }
+
+    .lang-toggle button.active {
+      background: #8b5cf6;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #8b5cf6;
+      margin-bottom: 0.25rem;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #a0a0c0;
+      margin-bottom: 0.5rem;
+    }
+
+    .updated {
+      font-size: 0.9rem;
+      color: #707090;
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      color: #8b5cf6;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid rgba(139, 92, 246, 0.25);
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #d0d0e8;
+    }
+
+    strong {
+      color: #e0e0f0;
+    }
+
+    a {
+      color: #8b5cf6;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .lang-section {
+      display: none;
+    }
+
+    .lang-section.visible {
+      display: block;
+    }
+
+    .highlight {
+      background: rgba(139, 92, 246, 0.1);
+      border-left: 3px solid #8b5cf6;
+      padding: 0.75rem 1rem;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 1rem;
+    }
+
+    .contact-email {
+      font-family: monospace;
+      background: rgba(139, 92, 246, 0.12);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 1.25rem 0.75rem;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      h2 {
+        font-size: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="lang-toggle">
+      <button id="btn-de" class="active" onclick="showLang('de')">DE</button>
+      <button id="btn-en" onclick="showLang('en')">EN</button>
+    </div>
+
+    <!-- German -->
+    <div id="lang-de" class="lang-section visible">
+      <h1>Datenschutzerkl&auml;rung</h1>
+      <p class="subtitle">VoiceFlow &mdash; Chrome Extension</p>
+      <p class="updated">Zuletzt aktualisiert: April 2026</p>
+
+      <h2>1. Keine Speicherung von Audiodaten</h2>
+      <p>
+        VoiceFlow speichert <strong>keine Audiodaten</strong>. Ihre Spracheingaben werden
+        ausschlie&szlig;lich in Echtzeit verarbeitet und sofort in Text umgewandelt.
+        Es werden keine Aufnahmen auf Ihrem Ger&auml;t oder auf externen Servern abgelegt.
+      </p>
+
+      <h2>2. Keine eigenen Server</h2>
+      <p>
+        VoiceFlow sendet <strong>keine Daten an eigene Server</strong>. Die Extension arbeitet
+        vollst&auml;ndig lokal in Ihrem Browser. Es existiert kein Backend, kein Cloud-Dienst
+        und keine Daten&uuml;bermittlung an die Entwickler.
+      </p>
+
+      <h2>3. Spracherkennung &uuml;ber die Web Speech API</h2>
+      <p>
+        Die Spracherkennung erfolgt &uuml;ber die <strong>Web Speech API</strong>, eine im
+        Browser integrierte Schnittstelle. VoiceFlow nutzt diese API, um Sprache in Text
+        umzuwandeln. Die Verarbeitung wird vom Browser selbst gesteuert.
+      </p>
+
+      <h2>4. Hinweis zur Web Speech API</h2>
+      <div class="highlight">
+        <p>
+          <strong>Wichtiger Hinweis:</strong> Bei Verwendung der Web Speech API in
+          Chromium-basierten Browsern (z.&nbsp;B. Google Chrome) werden Audiodaten vom
+          <strong>Browser an Google-Server</strong> gesendet, um die Spracherkennung
+          durchzuf&uuml;hren. Dies geschieht durch den Browser selbst und unterliegt den
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzbestimmungen von Google</a>.
+          VoiceFlow hat keinen Einfluss auf diese Daten&uuml;bertragung.
+        </p>
+      </div>
+
+      <h2>5. Kein Tracking, keine Analytics, keine Cookies</h2>
+      <p>
+        VoiceFlow verwendet <strong>kein Tracking, keine Analytics und keine Cookies</strong>.
+        Es werden keine Nutzungsstatistiken erhoben, keine Nutzerprofile erstellt und keine
+        Daten an Drittanbieter weitergegeben.
+      </p>
+
+      <h2>6. Lokale Speicherung der Einstellungen</h2>
+      <p>
+        Ihre Einstellungen (z.&nbsp;B. Sprachauswahl, Aktivierungsstatus) werden ausschlie&szlig;lich
+        <strong>lokal in Chrome Storage</strong> gespeichert. Diese Daten verlassen Ihren
+        Browser nicht und k&ouml;nnen jederzeit &uuml;ber die Browser-Einstellungen gel&ouml;scht werden.
+      </p>
+
+      <h2>Kontakt</h2>
+      <p>
+        Bei Fragen zum Datenschutz erreichen Sie uns unter:<br>
+        <span class="contact-email">Slobodan.Rendic.G@gmail.com</span>
+      </p>
+      <p style="margin-top: 1.5rem; font-size: 0.9rem;">
+        <a href="https://voiceflow.example.com/legal.html">Vollst&auml;ndiges Impressum &amp; Rechtstexte</a>
+      </p>
+    </div>
+
+    <!-- English -->
+    <div id="lang-en" class="lang-section">
+      <h1>Privacy Policy</h1>
+      <p class="subtitle">VoiceFlow &mdash; Chrome Extension</p>
+      <p class="updated">Last updated: April 2026</p>
+
+      <h2>1. No Audio Data Storage</h2>
+      <p>
+        VoiceFlow stores <strong>no audio data</strong>. Your voice input is processed
+        exclusively in real time and immediately converted to text. No recordings are saved
+        on your device or on any external servers.
+      </p>
+
+      <h2>2. No Data Sent to Our Servers</h2>
+      <p>
+        VoiceFlow sends <strong>no data to its own servers</strong>. The extension operates
+        entirely locally within your browser. There is no backend, no cloud service, and no
+        data transmission to the developers.
+      </p>
+
+      <h2>3. Speech Recognition via Web Speech API</h2>
+      <p>
+        Speech recognition is powered by the <strong>Web Speech API</strong>, an interface
+        built into the browser. VoiceFlow uses this API to convert speech to text.
+        The processing is managed by the browser itself.
+      </p>
+
+      <h2>4. Note Regarding the Web Speech API</h2>
+      <div class="highlight">
+        <p>
+          <strong>Important notice:</strong> When using the Web Speech API in Chromium-based
+          browsers (e.g. Google Chrome), audio data is sent <strong>by the browser to
+          Google&rsquo;s servers</strong> to perform speech recognition. This is handled by
+          the browser itself and is subject to
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&rsquo;s Privacy Policy</a>.
+          VoiceFlow has no control over this data transmission.
+        </p>
+      </div>
+
+      <h2>5. No Tracking, No Analytics, No Cookies</h2>
+      <p>
+        VoiceFlow uses <strong>no tracking, no analytics, and no cookies</strong>.
+        No usage statistics are collected, no user profiles are created, and no data is
+        shared with third parties.
+      </p>
+
+      <h2>6. Local Settings Storage</h2>
+      <p>
+        Your settings (e.g. language selection, activation status) are stored exclusively
+        in <strong>local Chrome Storage</strong>. This data does not leave your browser and
+        can be deleted at any time through your browser settings.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        For privacy-related questions, you can reach us at:<br>
+        <span class="contact-email">Slobodan.Rendic.G@gmail.com</span>
+      </p>
+      <p style="margin-top: 1.5rem; font-size: 0.9rem;">
+        <a href="https://voiceflow.example.com/legal.html">Full Legal Notice &amp; Terms</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function showLang(lang) {
+      document.getElementById('lang-de').classList.toggle('visible', lang === 'de');
+      document.getElementById('lang-en').classList.toggle('visible', lang === 'en');
+      document.getElementById('btn-de').classList.toggle('active', lang === 'de');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+  </script>
+</body>
+</html>

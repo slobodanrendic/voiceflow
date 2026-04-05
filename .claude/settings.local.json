@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm --version)",
+      "Bash(rustc --version)",
+      "Bash(cargo --version)",
+      "Bash(npm --version)",
+      "Bash(where.exe rustc:*)",
+      "Bash(where.exe cargo:*)",
+      "Bash(npm install:*)",
+      "Read(//c/Users/Slobo/.cargo/bin/**)",
+      "Read(//c/Users/Slobo/.rustup/**)",
+      "Bash(cargo check:*)",
+      "Bash(npx vitest:*)",
+      "Bash(node generate-icons.mjs)"
+    ]
+  }
+}

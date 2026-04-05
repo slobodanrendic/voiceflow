@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="mic" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e0e7ff"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="60" fill="url(#bg)"/>
+
+  <!-- Subtle inner shadow -->
+  <circle cx="64" cy="64" r="58" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+
+  <!-- Microphone body -->
+  <rect x="52" y="28" width="24" height="40" rx="12" fill="url(#mic)"/>
+
+  <!-- Microphone arc -->
+  <path d="M42 58 v4 a22 22 0 0 0 44 0 v-4" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Microphone stand -->
+  <line x1="64" y1="84" x2="64" y2="94" stroke="white" stroke-width="4" stroke-linecap="round"/>
+  <line x1="54" y1="94" x2="74" y2="94" stroke="white" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Sound waves (right) -->
+  <path d="M92 48 a16 16 0 0 1 0 32" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M100 40 a26 26 0 0 1 0 48" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Sound waves (left) -->
+  <path d="M36 48 a16 16 0 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M28 40 a26 26 0 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

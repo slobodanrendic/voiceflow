@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>VoiceFlow Diktat</title>
+  <link rel="stylesheet" href="dictation.css">
+</head>
+<body>
+  <div class="header">
+    <span class="title">VoiceFlow Diktat</span>
+    <div class="lang-bar" id="langBar">
+      <button class="lang-btn" data-lang="de-DE" title="Deutsch">&#127465;&#127466;</button>
+      <button class="lang-btn" data-lang="en-US" title="English US">&#127482;&#127480;</button>
+      <button class="lang-btn" data-lang="en-GB" title="English UK">&#127468;&#127463;</button>
+      <button class="lang-btn" data-lang="fr-FR" title="Français">&#127467;&#127479;</button>
+      <button class="lang-btn" data-lang="es-ES" title="Español">&#127466;&#127480;</button>
+      <button class="lang-btn" data-lang="it-IT" title="Italiano">&#127470;&#127481;</button>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="micBtn" class="mic-btn" title="Aufnahme starten/stoppen">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round"
+           stroke-linejoin="round" width="28" height="28">
+        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+        <line x1="12" y1="19" x2="12" y2="22"/>
+      </svg>
+    </button>
+    <div class="controls-right">
+      <div id="statusText" class="status-text">Bereit</div>
+      <div id="hintText" class="hint-text">Alt+Y zum Starten</div>
+    </div>
+  </div>
+
+  <div id="sessionPreview" class="session-preview" style="display:none;"></div>
+  <div id="countdown" class="countdown" style="display:none;"></div>
+  <div id="copiedFlash" class="copied-flash">In Zwischenablage kopiert!</div>
+
+  <div class="settings-row">
+    <label for="autoPasteDelay">Auto-Paste Verzögerung</label>
+    <select id="autoPasteDelay">
+      <option value="0">Aus</option>
+      <option value="3">3 Sekunden</option>
+      <option value="5">5 Sekunden</option>
+      <option value="8">8 Sekunden</option>
+    </select>
+  </div>
+
+  <div id="historySection" class="history-section">
+    <div class="history-header">Letzte Diktate</div>
+    <div id="historyList" class="history-list"></div>
+  </div>
+
+  <script>document.title = "VoiceFlow Diktat";</script>
+  <script src="dictation.js"></script>
+</body>
+</html>

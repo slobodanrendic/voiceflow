@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoiceFlow — Willkommen</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #1a1a2e;
+      color: #e0e0f0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Animations ─────────────────────────────────────────────────────────── */
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+
+    @keyframes pulse-ring {
+      0%   { transform: scale(1);   opacity: 0.6; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    @keyframes key-press {
+      0%, 100% { transform: translateY(0); box-shadow: 0 3px 0 #3a3a5e, 0 4px 8px rgba(0,0,0,0.3); }
+      50%      { transform: translateY(3px); box-shadow: 0 0px 0 #3a3a5e, 0 1px 4px rgba(0,0,0,0.2); }
+    }
+
+    @keyframes wave-bar {
+      0%, 100% { transform: scaleY(0.4); }
+      50%      { transform: scaleY(1); }
+    }
+
+    @keyframes icon-pop {
+      from { opacity: 0; transform: scale(0.5); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* ── Layout ─────────────────────────────────────────────────────────────── */
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+
+    /* ── Hero ───────────────────────────────────────────────────────────────── */
+
+    .hero {
+      text-align: center;
+      padding-bottom: 56px;
+      animation: fade-up 0.8s ease-out both;
+    }
+
+    .hero-logo {
+      animation: float 3s ease-in-out infinite;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: #8888aa;
+      font-weight: 400;
+    }
+
+    /* ── Steps ──────────────────────────────────────────────────────────────── */
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      padding-bottom: 56px;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 28px 24px;
+      animation: fade-up 0.7s ease-out both;
+    }
+
+    .step:nth-child(1) { animation-delay: 0.2s; }
+    .step:nth-child(2) { animation-delay: 0.4s; }
+    .step:nth-child(3) { animation-delay: 0.6s; }
+
+    .step-visual {
+      flex-shrink: 0;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .step-number {
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c3aed, #3b82f6);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      box-shadow: 0 2px 8px rgba(124,58,237,0.4);
+    }
+
+    .step-body {
+      flex: 1;
+      padding-top: 4px;
+    }
+
+    .step-body h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .step-body p {
+      font-size: 14px;
+      color: #8888aa;
+      line-height: 1.55;
+    }
+
+    /* Step 1 — Microphone permission icon with pulse */
+
+    .mic-permission-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(139,92,246,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .mic-permission-icon::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 18px;
+      border: 2px solid rgba(139,92,246,0.3);
+      animation: pulse-ring 2s ease-out infinite;
+    }
+
+    .mic-permission-icon::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 18px;
+      border: 2px solid rgba(139,92,246,0.3);
+      animation: pulse-ring 2s ease-out 1s infinite;
+    }
+
+    .mic-permission-icon svg {
+      color: #8b5cf6;
+    }
+
+    /* Step 2 — Keyboard keys */
+
+    .kbd-visual {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .kbd-key {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #c0c0f0;
+      font-family: "SF Mono", Consolas, "Courier New", monospace;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 3px 0 #3a3a5e, 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    .kbd-key--alt {
+      animation: key-press 2.5s ease-in-out infinite;
+    }
+
+    .kbd-key--y {
+      animation: key-press 2.5s ease-in-out 0.15s infinite;
+    }
+
+    .kbd-plus {
+      color: #555;
+      font-size: 16px;
+      font-weight: 400;
+    }
+
+    /* Step 3 — Sound wave */
+
+    .wave-bars {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 48px;
+    }
+
+    .wave-bar {
+      width: 5px;
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #8b5cf6, #3b82f6);
+      transform-origin: center;
+    }
+
+    .wave-bar:nth-child(1) { animation: wave-bar 1.0s ease-in-out 0.0s infinite; }
+    .wave-bar:nth-child(2) { animation: wave-bar 1.0s ease-in-out 0.15s infinite; }
+    .wave-bar:nth-child(3) { animation: wave-bar 1.0s ease-in-out 0.3s infinite; }
+    .wave-bar:nth-child(4) { animation: wave-bar 1.0s ease-in-out 0.45s infinite; }
+    .wave-bar:nth-child(5) { animation: wave-bar 1.0s ease-in-out 0.6s infinite; }
+    .wave-bar:nth-child(6) { animation: wave-bar 1.0s ease-in-out 0.75s infinite; }
+    .wave-bar:nth-child(7) { animation: wave-bar 1.0s ease-in-out 0.9s infinite; }
+
+    /* ── Feature grid ──────────────────────────────────────────────────────── */
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      padding-bottom: 48px;
+      animation: fade-up 0.7s ease-out 0.8s both;
+    }
+
+    .feature {
+      text-align: center;
+      padding: 22px 12px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .feature:hover {
+      border-color: rgba(139,92,246,0.3);
+      background: rgba(139,92,246,0.05);
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: rgba(139,92,246,0.1);
+      animation: icon-pop 0.5s ease-out both;
+    }
+
+    .feature:nth-child(1) .feature-icon { animation-delay: 1.0s; }
+    .feature:nth-child(2) .feature-icon { animation-delay: 1.1s; }
+    .feature:nth-child(3) .feature-icon { animation-delay: 1.2s; }
+    .feature:nth-child(4) .feature-icon { animation-delay: 1.3s; }
+
+    .feature-icon svg {
+      color: #8b5cf6;
+    }
+
+    .feature span {
+      font-size: 13px;
+      font-weight: 500;
+      color: #c0c0d0;
+    }
+
+    /* ── CTA ────────────────────────────────────────────────────────────────── */
+
+    .cta-wrapper {
+      text-align: center;
+      animation: fade-up 0.7s ease-out 1.0s both;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 48px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 20px rgba(124,58,237,0.35);
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(124,58,237,0.5);
+    }
+
+    .cta-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 12px rgba(124,58,237,0.3);
+    }
+
+    .cta-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ── Responsive ─────────────────────────────────────────────────────────── */
+
+    @media (max-width: 600px) {
+      .page { padding: 40px 16px 60px; }
+      .hero h1 { font-size: 26px; }
+      .hero p { font-size: 15px; }
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .step { flex-direction: column; align-items: center; text-align: center; }
+      .step-number { top: -6px; left: calc(50% - 13px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-logo">
+        <svg viewBox="0 0 128 128" width="80" height="80">
+          <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs>
+          <circle cx="64" cy="64" r="60" fill="url(#bg)"/>
+          <rect x="52" y="28" width="24" height="40" rx="12" fill="white"/>
+          <path d="M42 58 v4 a22 22 0 0 0 44 0 v-4" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+          <line x1="64" y1="84" x2="64" y2="94" stroke="white" stroke-width="4" stroke-linecap="round"/>
+          <line x1="54" y1="94" x2="74" y2="94" stroke="white" stroke-width="4" stroke-linecap="round"/>
+          <path d="M92 48 a16 16 0 0 1 0 32" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M36 48 a16 16 0 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1>Willkommen bei VoiceFlow!</h1>
+      <p>Kostenlose Spracheingabe f&uuml;r jedes Textfeld</p>
+    </section>
+
+    <!-- Steps -->
+    <div class="steps">
+
+      <!-- Step 1 -->
+      <div class="step">
+        <div class="step-visual">
+          <span class="step-number">1</span>
+          <div class="mic-permission-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="26" height="26">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="22"/>
+            </svg>
+          </div>
+        </div>
+        <div class="step-body">
+          <h3>Mikrofon erlauben</h3>
+          <p>Erlaube den Zugriff auf dein Mikrofon wenn du dazu aufgefordert wirst.</p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step">
+        <div class="step-visual">
+          <span class="step-number">2</span>
+          <div class="kbd-visual">
+            <span class="kbd-key kbd-key--alt">Alt</span>
+            <span class="kbd-plus">+</span>
+            <span class="kbd-key kbd-key--y">Y</span>
+          </div>
+        </div>
+        <div class="step-body">
+          <h3>Alt+Y dr&uuml;cken</h3>
+          <p>Dr&uuml;cke Alt+Y in jedem Textfeld oder klicke das Mikrofon-Icon.</p>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step">
+        <div class="step-visual">
+          <span class="step-number">3</span>
+          <div class="wave-bars">
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+          </div>
+        </div>
+        <div class="step-body">
+          <h3>Sprechen!</h3>
+          <p>Sprich nat&uuml;rlich &mdash; VoiceFlow erkennt deine Sprache in Echtzeit und f&uuml;gt den Text ein.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Features -->
+    <div class="features">
+
+      <div class="feature">
+        <div class="feature-icon">
+          <!-- Heart / forever free -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </div>
+        <span>Kostenlos</span>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">
+          <!-- Shield / private -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <polyline points="9 12 11 14 15 10"/>
+          </svg>
+        </div>
+        <span>Privat</span>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">
+          <!-- Lightning / realtime -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        <span>Echtzeit</span>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">
+          <!-- Globe / languages -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <span>6 Sprachen</span>
+      </div>
+
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-wrapper">
+      <button class="cta-btn" id="ctaBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14"/>
+          <path d="M12 5l7 7-7 7"/>
+        </svg>
+        Los geht's!
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    document.title = "VoiceFlow \u2014 Willkommen";
+
+    document.getElementById("ctaBtn").addEventListener("click", function () {
+      // Try to close the tab; if the browser blocks it, navigate to the new-tab page
+      window.close();
+      // Fallback: if window.close() is ignored (not opened by script)
+      setTimeout(function () {
+        window.location.href = "https://www.google.com";
+      }, 300);
+    });
+  </script>
+</body>
+</html>

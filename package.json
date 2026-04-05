@@ -1,0 +1,14 @@
+{
+  "name": "voiceflow",
+  "private": true,
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  },
+  "scripts": {
+    "dev": "pnpm --filter @voiceflow/desktop dev",
+    "build": "pnpm --filter @voiceflow/desktop build",
+    "tauri": "pnpm --filter @voiceflow/desktop tauri",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint"
+  }
+}

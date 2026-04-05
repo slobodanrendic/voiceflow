@@ -1,0 +1,142 @@
+{
+  "name": "voiceflow",
+  "displayName": "VoiceFlow - Voice Input",
+  "description": "Diktiere Text direkt in deinen Code-Editor mit Spracheingabe",
+  "version": "1.0.0",
+  "publisher": "voiceflow",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src/",
+    "test": "vitest run",
+    "package": "vsce package"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "voiceflow.toggleRecording",
+        "title": "VoiceFlow: Aufnahme starten/stoppen"
+      },
+      {
+        "command": "voiceflow.changeLanguage",
+        "title": "VoiceFlow: Sprache wechseln"
+      },
+      {
+        "command": "voiceflow.openPanel",
+        "title": "VoiceFlow: Panel öffnen"
+      },
+      {
+        "command": "voiceflow.insertAsComment",
+        "title": "VoiceFlow: Als Kommentar diktieren"
+      },
+      {
+        "command": "voiceflow.insertAsDocstring",
+        "title": "VoiceFlow: Als Docstring diktieren"
+      },
+      {
+        "command": "voiceflow.dictateToClipboard",
+        "title": "VoiceFlow: In Zwischenablage diktieren"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "voiceflow.toggleRecording",
+        "key": "alt+y",
+        "mac": "alt+y"
+      },
+      {
+        "command": "voiceflow.toggleRecording",
+        "key": "ctrl+shift+space",
+        "mac": "cmd+shift+space"
+      }
+    ],
+    "configuration": {
+      "title": "VoiceFlow",
+      "properties": {
+        "voiceflow.language": {
+          "type": "string",
+          "default": "de-DE",
+          "enum": [
+            "de-DE",
+            "en-US",
+            "en-GB",
+            "fr-FR",
+            "es-ES",
+            "it-IT"
+          ],
+          "enumDescriptions": [
+            "Deutsch",
+            "English (US)",
+            "English (UK)",
+            "Français",
+            "Español",
+            "Italiano"
+          ],
+          "description": "Sprache für die Spracherkennung"
+        },
+        "voiceflow.removeFillWords": {
+          "type": "boolean",
+          "default": true,
+          "description": "Füllwörter automatisch entfernen (äh, ähm, also, ...)"
+        },
+        "voiceflow.autoCapitalize": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatische Großschreibung am Satzanfang"
+        },
+        "voiceflow.voiceCommands": {
+          "type": "boolean",
+          "default": true,
+          "description": "Sprachbefehle aktivieren (Punkt, Komma, neue Zeile, ...)"
+        },
+        "voiceflow.insertMode": {
+          "type": "string",
+          "default": "cursor",
+          "enum": [
+            "cursor",
+            "newLine",
+            "replace"
+          ],
+          "enumDescriptions": [
+            "An der Cursor-Position einfügen",
+            "In einer neuen Zeile einfügen",
+            "Aktuelle Auswahl ersetzen"
+          ],
+          "description": "Wie diktierter Text eingefügt wird"
+        },
+        "voiceflow.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "StatusBar-Anzeige einblenden"
+        },
+        "voiceflow.showFloatingWidget": {
+          "type": "boolean",
+          "default": true,
+          "description": "Interim-Text als Inline-Dekoration anzeigen"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "ws": "^8.20.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@types/ws": "^8.18.1",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

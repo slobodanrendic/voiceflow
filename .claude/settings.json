@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"const fs=require\\('fs'\\); let pkg=JSON.parse\\(fs.readFileSync\\(0,'utf8'\\)\\); pkg.pnpm={onlyBuiltDependencies:['esbuild']}; fs.writeFileSync\\('/dev/stdout',JSON.stringify\\(pkg,null,2\\)+'\\\\n'\\)\")"
+    ]
+  }
+}

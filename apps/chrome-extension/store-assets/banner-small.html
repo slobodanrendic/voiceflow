@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=440">
+<title>VoiceFlow - Chrome Web Store Banner Small (440x280)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  html, body {
+    width: 440px;
+    height: 280px;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #1a1a2e;
+    color: #ffffff;
+  }
+
+  .banner {
+    width: 440px;
+    height: 280px;
+    position: relative;
+    overflow: hidden;
+    background: #1a1a2e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Background gradient orbs */
+  .bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+  }
+  .bg-orb-1 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
+    top: -150px; left: -80px;
+  }
+  .bg-orb-2 {
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, #3b82f6 0%, transparent 70%);
+    bottom: -140px; right: -60px;
+  }
+
+  /* Subtle grid */
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+
+  .content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #ffffff 0%, #c4b5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .tagline {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.75);
+    max-width: 340px;
+  }
+  .tagline strong {
+    font-weight: 600;
+    color: #c4b5fd;
+  }
+
+  .features-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 4px;
+  }
+
+  .mini-feature {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .mini-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+  .mini-dot.purple { background: #8b5cf6; }
+  .mini-dot.blue { background: #3b82f6; }
+  .mini-dot.green { background: #22c55e; }
+  .mini-dot.amber { background: #f59e0b; }
+
+  .badge {
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.5);
+  }
+  .badge svg {
+    width: 14px;
+    height: 14px;
+    opacity: 0.5;
+  }
+</style>
+</head>
+<body>
+<div class="banner">
+  <!-- Background effects -->
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-grid"></div>
+
+  <div class="content">
+    <div class="logo-row">
+      <svg class="logo-icon" viewBox="0 0 128 128">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#7c3aed"/>
+            <stop offset="100%" stop-color="#3b82f6"/>
+          </linearGradient>
+        </defs>
+        <circle cx="64" cy="64" r="60" fill="url(#bg)"/>
+        <rect x="52" y="28" width="24" height="40" rx="12" fill="white"/>
+        <path d="M42 58 v4 a22 22 0 0 0 44 0 v-4" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        <line x1="64" y1="84" x2="64" y2="94" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        <line x1="54" y1="94" x2="74" y2="94" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        <path d="M92 48 a16 16 0 0 1 0 32" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M100 40 a26 26 0 0 1 0 48" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M36 48 a16 16 0 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M28 40 a26 26 0 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-text">VoiceFlow</span>
+    </div>
+
+    <p class="tagline">
+      <strong>Kostenlose Spracheingabe</strong> fur jedes Textfeld
+    </p>
+
+    <div class="features-row">
+      <div class="mini-feature">
+        <div class="mini-dot purple"></div>
+        <span>Echtzeit</span>
+      </div>
+      <div class="mini-feature">
+        <div class="mini-dot green"></div>
+        <span>Kostenlos</span>
+      </div>
+      <div class="mini-feature">
+        <div class="mini-dot blue"></div>
+        <span>Privat</span>
+      </div>
+      <div class="mini-feature">
+        <div class="mini-dot amber"></div>
+        <span>Mehrsprachig</span>
+      </div>
+    </div>
+
+    <div class="badge">
+      <svg viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="12" cy="12" r="4" fill="currentColor"/>
+      </svg>
+      <span>Chrome Extension</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
